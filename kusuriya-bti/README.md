@@ -15,7 +15,36 @@
 | `content-summary.md` | 审阅稿：15 维表 + 30 题清单 + 16 型卡表 + 计分规则 |
 | `expand-desc.js` | 一次性脚本：把 desc 补到 200 字以上（已执行，可留作参考） |
 
-## 两种产物
+## 线上地址
+
+| 站点 | 地址 |
+| --- | --- |
+| 药屋少女的呢喃 · YBTI | **https://deviltor-git.github.io/kimetsu-bti/kusuriya/** |
+| 鬼灭之刃角色测试（原有，未改动） | https://deviltor-git.github.io/kimetsu-bti/ |
+
+发布流程（挂到现有 Pages 的 `/docs/kusuriya/` 子目录，不影响根目录站点）：
+
+```powershell
+node build-play.js      # 生成 play.html
+node deploy-docs.js     # 复制到 ../docs/kusuriya/index.html
+git add ../docs/kusuriya ; git commit -m "publish" ; git push
+```
+
+## 头像生成：Key 的限制（已核实源码）
+
+`lov-image-creator/gen_image.py` 里是**硬编码**的：
+
+```python
+api_key = os.environ.get("ZENMUX_API_KEY")
+client = genai.Client(api_key=api_key, vertexai=True,
+    http_options=types.HttpOptions(api_version="v1",
+        base_url="https://zenmux.ai/api/vertex-ai"))
+```
+
+- 只要走这个脚本，就必须是 `ZENMUX_API_KEY` + `--model`（或 `ZENMUX_IMAGE_MODEL`）
+- **DeepSeek 不能替代**：它只有文本模型，没有图像生成能力，接口也不是 Vertex 协议
+- 可选替代路线：① 换一个 OpenAI Images 兼容服务（OpenAI / 即梦 / 通义万相 / 硅基流动等），写 ~40 行适配脚本；② 用宿主原生图像工具；③ 零成本方案：用 SVG/HTML 生成卡面（emoji + 主题色 + 文字），可编辑
+
 
 | 产物 | 用途 | 依赖 |
 | --- | --- | --- |
