@@ -1,0 +1,47 @@
+# 两种上线方式二选一：
+# A) 仓库 Settings → Pages → Source: Deploy from a branch → main /docs（最省事，默认推荐）
+#    此时不需要本工作流，把它留着不动即可（只支持手动触发，不会在 push 时报红）
+# B) Settings → Pages → Source: GitHub Actions，然后在 Actions 页手动运行本工作流
+#    好处：由数据现场构建 + 自动跑校验，仓库里不用提交构建产物
+name: Deploy static site to Pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 用 JSON 数据构建单文件页面
+        run: node build-player.js
+      - name: 校验数据与页面
+        run: |
+          node validate-bti.js
+          node site-test.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

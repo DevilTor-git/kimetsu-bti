@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>鬼灭之刃角色测试 · 测测你是哪个</title>
+<meta name="description" content="12 道题测你是鬼灭之刃里的谁：8 种角色人格 + 1 个隐藏款，轻松玩梗版。" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#E8452B" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="鬼灭之刃测试" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="鬼灭之刃角色测试" />
+<meta property="og:title" content="测测你是鬼灭之刃里的谁" />
+<meta property="og:description" content="8 种人格 + 1 个隐藏款，12 道题 40 秒出结果，评论区全是同款人格在抱团。" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="测测你是鬼灭之刃里的谁" />
+<meta name="twitter:description" content="8 种人格 + 1 个隐藏款，12 道题 40 秒出结果。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --ink:#2b2b33;--muted:#8d8a98;--line:#efe9ef;
+    --accent:#e8452b;--accent-soft:rgba(232,69,43,.11);--radius:24px;
+  }
+  html,body{margin:0;min-height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--ink);line-height:1.6;
+    background:radial-gradient(120% 90% at 50% -10%,#fff5ed 0%,#fdeef4 42%,#f1f0fb 100%);
+    display:flex;justify-content:center;padding:20px 14px 48px;
+  }
+  .app{width:100%;max-width:430px}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:24px 20px;
+    box-shadow:0 24px 50px -28px rgba(43,43,51,.42),0 2px 8px rgba(43,43,51,.04);
+    animation:pop .34s cubic-bezier(.2,.9,.3,1) both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+
+  /* ---------- cover ---------- */
+  .cover{text-align:center;padding:30px 20px 24px}
+  .kicker{font-size:12px;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:4px 11px;border-radius:999px;letter-spacing:.02em}
+  .cover-emoji{font-size:52px;line-height:1;margin:16px 0 6px;animation:float 3.2s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  h1{font-size:28px;margin:8px 0 6px;letter-spacing:-.01em;line-height:1.3}
+  .sub{color:var(--accent);font-weight:600;margin:0 0 12px;font-size:13.5px}
+  .intro{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:22px}
+  .chip{font-size:12px;background:#f6f4f8;color:#6f6b7c;border-radius:999px;padding:4px 10px}
+  .btn{appearance:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;font-weight:700;border-radius:16px;padding:15px 18px;width:100%;transition:transform .12s ease,box-shadow .2s ease}
+  .btn-primary{color:#fff;background:linear-gradient(135deg,var(--accent),#ff9a76);box-shadow:0 16px 28px -16px var(--accent)}
+  .btn-primary:active{transform:scale(.98)}
+  .btn-ghost{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:8px 4px;font-family:inherit}
+  .btn-ghost:hover{color:var(--accent)}
+  .footnote{color:#b4b1bd;font-size:12px;margin:14px 0 0}
+
+  /* ---------- quiz ---------- */
+  .progress{height:8px;border-radius:999px;background:#f2eff4;overflow:hidden;margin-bottom:10px}
+  .progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),#ffb08a);border-radius:999px;transition:width .35s ease}
+  .progress-text{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:18px}
+  .dim-tag{color:var(--accent);background:var(--accent-soft);padding:1px 9px;border-radius:999px}
+  .q-scene{font-size:13px;color:var(--muted);margin:0 0 6px}
+  .q-title{font-size:21px;margin:0 0 18px;letter-spacing:-.01em;line-height:1.45}
+  .options{display:grid;gap:10px}
+  .option{display:flex;align-items:flex-start;gap:10px;text-align:left;width:100%;cursor:pointer;background:#faf8fb;border:1.5px solid transparent;border-radius:16px;padding:14px;font:inherit;font-size:15px;color:var(--ink);transition:.16s ease}
+  .option:hover{border-color:var(--accent);background:#fff;transform:translateY(-1px);box-shadow:0 10px 20px -16px var(--accent)}
+  .option:active{transform:scale(.99)}
+  .option .idx{flex:0 0 auto;width:22px;height:22px;border-radius:8px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted);transition:.16s ease}
+  .option:hover .idx{background:var(--accent);border-color:var(--accent);color:#fff}
+  .option .txt{flex:1}
+  .q-nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+  .hint{font-size:12px;color:#b4b1bd}
+
+  /* ---------- hidden reveal ---------- */
+  .reveal{text-align:center;padding:40px 10px 32px}
+  .reveal .glitch{font-size:14px;color:var(--accent);letter-spacing:.26em;font-weight:700;animation:blink 1.3s steps(2) infinite}
+  @keyframes blink{50%{opacity:.32}}
+  .reveal .big{font-size:54px;margin:18px 0 12px;animation:pop .5s ease both}
+  .reveal p{color:var(--muted);font-size:14px;margin:0 0 22px}
+  /* ---------- result ---------- */
+  .hero{text-align:center;padding:4px 0 0}
+  .hero-emoji{font-size:56px;line-height:1}
+  .hero-name{font-size:27px;margin:10px 0 2px;letter-spacing:-.01em}
+  .hero-nick{color:var(--accent);font-weight:600;font-size:14px}
+  .code-badge{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:5px 13px;border-radius:999px}
+  .tagline{margin:16px 0 0;font-size:17px;font-weight:700;text-align:center;line-height:1.5}
+  .section{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+  .section h3{margin:0 0 10px;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.08em}
+  .section p{margin:0;font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips .chip{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .memes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .memes li{background:#faf8fb;border-radius:12px;padding:10px 12px;font-size:14px}
+  .quote{font-size:16px;font-weight:700;color:var(--accent)}
+  .hint-line{color:var(--muted);font-size:13px;margin-top:8px}
+  .radar{display:grid;gap:10px}
+  .radar .row{display:grid;grid-template-columns:46px 1fr 36px;align-items:center;gap:10px;font-size:13px}
+  .radar .label{color:var(--muted)}
+  .radar .track{height:9px;background:#f2eff4;border-radius:999px;overflow:hidden}
+  .radar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#ffc2a3)}
+  .radar .val{text-align:right;font-size:12px;color:var(--muted)}
+  .axes{display:grid;gap:16px}
+  .axis-head{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .axis-head b{color:var(--ink);font-size:13px}
+  .axis-track{position:relative;height:10px;border-radius:999px;background:#f4f1f6;overflow:hidden}
+  .axis-fill{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.8;border-radius:999px}
+  .axis-mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#d9d5e0}
+  .match{display:grid;gap:10px}
+  .match-card{background:#faf8fb;border-radius:14px;padding:12px 14px}
+  .match-label{font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  .match-card .who{font-weight:700;font-size:14px;margin-top:2px}
+  .match-card .why{color:var(--muted);font-size:13px;margin-top:2px}
+  .sim{display:grid;gap:10px}
+  .sim .row{font-size:13px}
+  .sim .top{display:flex;justify-content:space-between;margin-bottom:4px}
+  .sim .bar{height:6px;border-radius:999px;background:#f2eff4;overflow:hidden}
+  .sim .bar i{display:block;height:100%;background:#cfcadb;border-radius:999px}
+  .share{background:#faf8fb;border-radius:14px;padding:12px 14px;font-size:13px;color:#5f5b6d;white-space:pre-wrap;word-break:break-word}
+  .actions{display:grid;gap:10px;margin-top:24px}
+  .actions .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-soft{background:#f6f4f8;color:var(--ink);font-weight:600;font-size:14px;padding:13px}
+  .btn-soft:hover{background:#efeaf3}
+  .disclaimer{margin:16px 0 0;color:#b4b1bd;font-size:11.5px;text-align:center;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const DATA = {
+  "meta": {
+    "id": "kny-bti-v1",
+    "name": "鬼灭之刃角色测试",
+    "slug": "kny-bti",
+    "version": "1.0.0",
+    "updatedAt": "2026-11-30",
+    "language": "zh-CN",
+    "theme": "小红书趣味人格测试｜轻松玩梗，不严肃",
+    "questionCount": 12,
+    "visibleTypeCount": 8,
+    "hiddenTypeCount": 1,
+    "estimatedSeconds": 40,
+    "tags": [
+      "#鬼灭之刃",
+      "#角色人格测试",
+      "#你是哪个柱",
+      "#二次元测试",
+      "#MBTI平替"
+    ],
+    "copy": {
+      "coverTitle": "测测你是鬼灭之刃里的谁",
+      "coverSubtitle": "8 种人格 + 1 个隐藏款，敢不敢测",
+      "intro": "12 道题，40 秒。别装了，你睡着的时候才是最强的。",
+      "startButton": "开始测（不正经版）",
+      "progress": "第 {index}/{total} 题",
+      "resultLead": "你的鬼杀队编制已下发",
+      "hiddenLead": "等等……检测到异常气息",
+      "retryButton": "再测一次（换个人格骗自己）",
+      "shareButton": "截图发评论区",
+      "resultTip": "别急着划走，评论区全是同款人格在抱团。"
+    },
+    "resultLayout": {
+      "note": "结果页字段顺序建议，前端按 fields 取 type 对象的对应字段即可。",
+      "sections": [
+        {
+          "key": "hero",
+          "title": "你的角色",
+          "fields": [
+            "emoji",
+            "name",
+            "nickname",
+            "code",
+            "codeCn"
+          ]
+        },
+        {
+          "key": "tagline",
+          "title": "一句话总结",
+          "fields": [
+            "tagline"
+          ]
+        },
+        {
+          "key": "desc",
+          "title": "你这个人",
+          "fields": [
+            "description"
+          ]
+        },
+        {
+          "key": "traits",
+          "title": "人格关键词",
+          "fields": [
+            "traits"
+          ]
+        },
+        {
+          "key": "memes",
+          "title": "你被玩梗的样子",
+          "fields": [
+            "memes"
+          ]
+        },
+        {
+          "key": "flaw",
+          "title": "你的雷点",
+          "fields": [
+            "flaw"
+          ]
+        },
+        {
+          "key": "quote",
+          "title": "你的台词",
+          "fields": [
+            "quote"
+          ]
+        },
+        {
+          "key": "breathing",
+          "title": "你的呼吸法",
+          "fields": [
+            "breathing"
+          ]
+        },
+        {
+          "key": "radar",
+          "title": "四维小雷达",
+          "fields": [
+            "radar"
+          ]
+        },
+        {
+          "key": "match",
+          "title": "最佳队友 / 相爱相杀",
+          "fields": [
+            "bestMatch",
+            "clash"
+          ]
+        },
+        {
+          "key": "share",
+          "title": "分享卡片",
+          "fields": [
+            "shareText"
+          ]
+        }
+      ]
+    },
+    "disclaimer": "同人二创趣味测试，非官方授权，仅用于娱乐与社交分享；角色版权归原作者及版权方所有。"
+  },
+  "dimensions": [
+    {
+      "key": "blade",
+      "name": "刀法流派",
+      "subtitle": "你解决问题的方式",
+      "positive": {
+        "code": "F",
+        "label": "直球猛攻",
+        "slogan": "砍就完事",
+        "emoji": "⚔️",
+        "desc": "先上再说。方案可以边打边改，气势就是最好的攻略。"
+      },
+      "negative": {
+        "code": "T",
+        "label": "技巧走位",
+        "slogan": "花式绕后",
+        "emoji": "🌀",
+        "desc": "先看破绽，一击就够。硬碰硬是下策，让对方自己撞上来才是上策。"
+      },
+      "tieBreakDefault": "F",
+      "anchorQuestionId": "q10",
+      "maxAbsScore": 16
+    },
+    {
+      "key": "social",
+      "name": "社交电量",
+      "subtitle": "你的电量用在哪",
+      "positive": {
+        "code": "O",
+        "label": "社牛满格",
+        "slogan": "逢人就唠",
+        "emoji": "📣",
+        "desc": "人多才有电。串桌、热场、加好友，一个人待着反而掉电。"
+      },
+      "negative": {
+        "code": "A",
+        "label": "独行省电",
+        "slogan": "别 cue 我",
+        "emoji": "🫥",
+        "desc": "独处才是充电。不是讨厌人类，是人类的音量有点超纲。"
+      },
+      "tieBreakDefault": "O",
+      "anchorQuestionId": "q11",
+      "maxAbsScore": 16
+    },
+    {
+      "key": "aura",
+      "name": "心性底色",
+      "subtitle": "你的温柔怎么给",
+      "positive": {
+        "code": "S",
+        "label": "心软藏锋",
+        "slogan": "先心疼再说",
+        "emoji": "🥺",
+        "desc": "第一反应是共情，锋利的部分收在刀鞘里，只有必要时才亮。"
+      },
+      "negative": {
+        "code": "H",
+        "label": "直给硬核",
+        "slogan": "有话直说",
+        "emoji": "🔥",
+        "desc": "表态不过夜。该说的当场说清，缓冲带这种东西不需要。"
+      },
+      "tieBreakDefault": "S",
+      "anchorQuestionId": "q12",
+      "maxAbsScore": 16
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "no": 1,
+      "dimension": "blade",
+      "scene": "副本、项目、生活里的难题，反正都是 Boss。",
+      "title": "组队打 Boss，你的开团方式",
+      "options": [
+        {
+          "id": "q01a",
+          "text": "直接冲上去，边砍边喊让队友小心",
+          "effects": {
+            "blade": 2,
+            "social": 1,
+            "aura": 1
+          }
+        },
+        {
+          "id": "q01b",
+          "text": "先招呼队友配合，我绕到背后一刀收尾",
+          "effects": {
+            "blade": -2,
+            "social": 1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q01c",
+          "text": "不打招呼，一个人冲上去砍就完了",
+          "effects": {
+            "blade": 2,
+            "social": -1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q01d",
+          "text": "蹲旁边看半天，等它自己露出破绽",
+          "effects": {
+            "blade": -2,
+            "social": -1,
+            "aura": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "no": 2,
+      "dimension": "social",
+      "scene": "公司团建、朋友局、亲戚饭桌，统称人类浓度过高现场。",
+      "title": "被拉去聚会，你会",
+      "options": [
+        {
+          "id": "q02a",
+          "text": "全场串桌，顺手把落单的人拉进局",
+          "effects": {
+            "social": 2,
+            "aura": 1,
+            "blade": 1
+          }
+        },
+        {
+          "id": "q02b",
+          "text": "跟着流程走，笑着点头，回家路上电量归零",
+          "effects": {
+            "social": -2,
+            "aura": 1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q02c",
+          "text": "直接安排座位和流程，气氛我来带",
+          "effects": {
+            "social": 2,
+            "aura": -1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q02d",
+          "text": "提前说我不去，然后在家躺成一条",
+          "effects": {
+            "social": -2,
+            "aura": -1,
+            "blade": 1
+          }
+        },
+        {
+          "id": "q02e",
+          "text": "让他们玩，我负责最后买单和总结",
+          "effects": {
+            "blade": 0,
+            "social": 0,
+            "aura": 0
+          },
+          "egg": 1
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "no": 3,
+      "dimension": "aura",
+      "scene": "计划眼看要黄，锅正在天上飞。",
+      "title": "队友搞砸了你的计划",
+      "options": [
+        {
+          "id": "q03a",
+          "text": "先问他有没有事，问题再一起收拾",
+          "effects": {
+            "aura": 2,
+            "blade": 1,
+            "social": 1
+          }
+        },
+        {
+          "id": "q03b",
+          "text": "不废话，当场把活拆了自己补上",
+          "effects": {
+            "aura": -2,
+            "blade": 1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q03c",
+          "text": "不说重话，回去默默把他那部分改成能用的",
+          "effects": {
+            "aura": 2,
+            "blade": -1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q03d",
+          "text": "当面把问题摆出来，顺手教他怎么改",
+          "effects": {
+            "aura": -2,
+            "blade": -1,
+            "social": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "no": 4,
+      "dimension": "blade",
+      "scene": "比如新软件、新舞种、新呼吸法。",
+      "title": "学一个全新技能",
+      "options": [
+        {
+          "id": "q04a",
+          "text": "直接上手试，错了重来，还拉人一起练",
+          "effects": {
+            "blade": 2,
+            "aura": 1,
+            "social": 1
+          }
+        },
+        {
+          "id": "q04b",
+          "text": "先拆教程分步骤，找个没人的地方慢慢练",
+          "effects": {
+            "blade": -2,
+            "aura": 1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q04c",
+          "text": "不看教程，练废就练废，练到会为止",
+          "effects": {
+            "blade": 2,
+            "aura": -1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q04d",
+          "text": "先研究原理找窍门，学会了到处安利",
+          "effects": {
+            "blade": -2,
+            "aura": -1,
+            "social": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "no": 5,
+      "dimension": "social",
+      "scene": "被气得手抖，但你还有理智。",
+      "title": "心情爆炸的时候，你会",
+      "options": [
+        {
+          "id": "q05a",
+          "text": "立刻找人吐槽，边说边哭，说完就复活",
+          "effects": {
+            "social": 2,
+            "blade": 1,
+            "aura": 1
+          }
+        },
+        {
+          "id": "q05b",
+          "text": "一个人去跑步打拳，把火气练掉",
+          "effects": {
+            "social": -2,
+            "blade": 1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q05c",
+          "text": "发条阴阳怪气的动态，等懂的人来问",
+          "effects": {
+            "social": 2,
+            "blade": -1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q05d",
+          "text": "关起门写小作文，写完自己删掉",
+          "effects": {
+            "social": -2,
+            "blade": -1,
+            "aura": 1
+          }
+        },
+        {
+          "id": "q05e",
+          "text": "先冷静，然后开始盘算这事里谁最该负责",
+          "effects": {
+            "blade": 0,
+            "social": 0,
+            "aura": 0
+          },
+          "egg": 1
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "no": 6,
+      "dimension": "aura",
+      "scene": "下着雨，它在纸箱里叫。",
+      "title": "路边遇到一只淋雨的小猫",
+      "options": [
+        {
+          "id": "q06a",
+          "text": "立刻蹲下哄它，还想给它找主人",
+          "effects": {
+            "aura": 2,
+            "social": 1,
+            "blade": 1
+          }
+        },
+        {
+          "id": "q06b",
+          "text": "拍下来发群里问谁要养，效率优先",
+          "effects": {
+            "aura": -2,
+            "social": 1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q06c",
+          "text": "不声不响买根火腿肠，放下就走",
+          "effects": {
+            "aura": 2,
+            "social": -1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q06d",
+          "text": "直接抱回家，养不活再说",
+          "effects": {
+            "aura": -2,
+            "social": -1,
+            "blade": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "no": 7,
+      "dimension": "blade",
+      "scene": "工位、书桌、或者你打游戏的那张桌子。",
+      "title": "你的桌面是哪种画风",
+      "options": [
+        {
+          "id": "q07a",
+          "text": "乱但热闹，贴满合照和便签，随时能开麦",
+          "effects": {
+            "blade": 2,
+            "social": 1,
+            "aura": 1
+          }
+        },
+        {
+          "id": "q07b",
+          "text": "分区收纳贴标签，谁来都能借到东西",
+          "effects": {
+            "blade": -2,
+            "social": 1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q07c",
+          "text": "只有电脑和杯子，别人别碰",
+          "effects": {
+            "blade": 2,
+            "social": -1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q07d",
+          "text": "看着很整洁，抽屉里全是零食和毛绒玩具",
+          "effects": {
+            "blade": -2,
+            "social": -1,
+            "aura": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "no": 8,
+      "dimension": "social",
+      "scene": "突然被夸、被表白、被当众表扬。",
+      "title": "被夸或被表白时，你会",
+      "options": [
+        {
+          "id": "q08a",
+          "text": "当场脸红大喊真的吗，然后开始夸回去",
+          "effects": {
+            "social": 2,
+            "aura": 1,
+            "blade": 1
+          }
+        },
+        {
+          "id": "q08b",
+          "text": "低头小声说谢谢，回家重播十遍",
+          "effects": {
+            "social": -2,
+            "aura": 1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q08c",
+          "text": "笑着说我知道，反手开个玩笑",
+          "effects": {
+            "social": 2,
+            "aura": -1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q08d",
+          "text": "哦，谢谢，然后转头继续干活",
+          "effects": {
+            "social": -2,
+            "aura": -1,
+            "blade": 1
+          }
+        },
+        {
+          "id": "q08e",
+          "text": "先评估一下这个人有没有利用价值",
+          "effects": {
+            "blade": 0,
+            "social": 0,
+            "aura": 0
+          },
+          "egg": 1
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "no": 9,
+      "dimension": "aura",
+      "scene": "对方笑着说了一句不太好笑的话。",
+      "title": "有人当面阴阳你",
+      "options": [
+        {
+          "id": "q09a",
+          "text": "当场把话圆回去，还给对方留台阶",
+          "effects": {
+            "aura": 2,
+            "blade": 1,
+            "social": 1
+          }
+        },
+        {
+          "id": "q09b",
+          "text": "直接回一句，把场子镇住",
+          "effects": {
+            "aura": -2,
+            "blade": 1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q09c",
+          "text": "笑笑不说话，回家写进小本本",
+          "effects": {
+            "aura": 2,
+            "blade": -1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q09d",
+          "text": "用玩笑反杀，全场都笑了",
+          "effects": {
+            "aura": -2,
+            "blade": -1,
+            "social": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "no": 10,
+      "dimension": "blade",
+      "scene": "考试、项目、减肥、存钱，随你挑。",
+      "title": "攻略一个很难的目标",
+      "options": [
+        {
+          "id": "q10a",
+          "text": "定个狠目标，公开立 flag，还请朋友监督",
+          "effects": {
+            "blade": 2,
+            "aura": 1,
+            "social": 1
+          }
+        },
+        {
+          "id": "q10b",
+          "text": "做计划表每天打勾，偷偷努力",
+          "effects": {
+            "blade": -2,
+            "aura": 1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q10c",
+          "text": "不想那么多，今天先干到吐",
+          "effects": {
+            "blade": 2,
+            "aura": -1,
+            "social": -1
+          }
+        },
+        {
+          "id": "q10d",
+          "text": "研究捷径和技巧，学会了到处安利",
+          "effects": {
+            "blade": -2,
+            "aura": -1,
+            "social": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "no": 11,
+      "dimension": "social",
+      "scene": "排队、等电梯、咖啡店，陌生人突然开口。",
+      "title": "陌生人突然跟你搭话",
+      "options": [
+        {
+          "id": "q11a",
+          "text": "立刻接话，聊到对方主动加我",
+          "effects": {
+            "social": 2,
+            "blade": 1,
+            "aura": 1
+          }
+        },
+        {
+          "id": "q11b",
+          "text": "礼貌回一句，然后直接走",
+          "effects": {
+            "social": -2,
+            "blade": 1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q11c",
+          "text": "先夸一句再带话题，聊天像在切菜",
+          "effects": {
+            "social": 2,
+            "blade": -1,
+            "aura": -1
+          }
+        },
+        {
+          "id": "q11d",
+          "text": "点头微笑，等他自己说完",
+          "effects": {
+            "social": -2,
+            "blade": -1,
+            "aura": 1
+          }
+        },
+        {
+          "id": "q11e",
+          "text": "先看看这个人能不能为我所用",
+          "effects": {
+            "blade": 0,
+            "social": 0,
+            "aura": 0
+          },
+          "egg": 1
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "no": 12,
+      "dimension": "aura",
+      "scene": "那个人可能是家人、朋友，也可能只是你家猫。",
+      "title": "如果有一个必须守护的人",
+      "options": [
+        {
+          "id": "q12a",
+          "text": "天天陪着，什么都想替他做好",
+          "effects": {
+            "aura": 2,
+            "social": 1,
+            "blade": 1
+          }
+        },
+        {
+          "id": "q12b",
+          "text": "不惯着，逼他变强，出事我兜底",
+          "effects": {
+            "aura": -2,
+            "social": 1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q12c",
+          "text": "远远护着，需要的时候我一定在",
+          "effects": {
+            "aura": 2,
+            "social": -1,
+            "blade": -1
+          }
+        },
+        {
+          "id": "q12d",
+          "text": "谁敢动他，我直接上门",
+          "effects": {
+            "aura": -2,
+            "social": -1,
+            "blade": 1
+          }
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "tanjiro",
+      "code": "FOS",
+      "codeCn": "直·社·柔",
+      "name": "灶门炭治郎",
+      "nickname": "全员妈妈",
+      "emoji": "🌿",
+      "color": "#1E7A5A",
+      "priority": 1,
+      "hidden": false,
+      "vector": {
+        "blade": "F",
+        "social": "O",
+        "aura": "S"
+      },
+      "tagline": "嘴上在关心你，刀已经在路上了",
+      "description": "打 Boss 打到一半，你会突然停下来问对方「你还好吗」——然后再把对方砍了。共情力开满，闻到一点不对劲就回头救人，情绪外放到隔着两条街都知道你在讲道理。别人靠气势赢，你靠「我理解你」赢。唯一的缺点是：什么责任都往自己身上扛，累到脱力还要说没关系。",
+      "traits": [
+        "共情力点满",
+        "行动比脑子快",
+        "扛事第一名"
+      ],
+      "memes": [
+        "你：你没事吧？ 对方：已经不在了",
+        "全队的心理医生，自己的情绪靠闻"
+      ],
+      "flaw": "容易把别人的锅也一起背走",
+      "quote": "不管发生什么，我都会保护你。",
+      "breathing": "水之呼吸 · 日之呼吸（祖传开挂版）",
+      "radar": {
+        "战力": 92,
+        "社交": 88,
+        "心软": 97,
+        "省电": 15
+      },
+      "bestMatch": {
+        "id": "shinobu",
+        "code": "TAS",
+        "name": "蝴蝶忍",
+        "reason": "她替你说不出口的话，你哄她别下手太狠"
+      },
+      "clash": {
+        "id": "giyu",
+        "code": "TAH",
+        "name": "富冈义勇",
+        "reason": "你追着他聊三句，他回你两个字，你还要继续追"
+      },
+      "shareText": "我是 FOS·灶门炭治郎｜全员妈妈，砍人前会先问一句你还好吗"
+    },
+    {
+      "id": "kyojuro",
+      "code": "FOH",
+      "codeCn": "直·社·硬",
+      "name": "炼狱杏寿郎",
+      "nickname": "人形扩音器",
+      "emoji": "🔥",
+      "color": "#E8452B",
+      "priority": 2,
+      "hidden": false,
+      "vector": {
+        "blade": "F",
+        "social": "O",
+        "aura": "H"
+      },
+      "tagline": "别怕，我嗓门大到能救你",
+      "description": "你一开口，整条街都知道你在。说话像宣言，做事像冲刺，鼓励别人的方式是把对方也一起点着。你信「立场要喊出来」，所以永远第一个报名、第一个顶上、第一个说交给我。你不是不会温柔，只是把温柔包在火里——不太会哄人，只会告诉对方你可以。副作用：燃烧太久，容易把自己烧干。",
+      "traits": [
+        "行动力爆表",
+        "嗓门即正义",
+        "天生领队"
+      ],
+      "memes": [
+        "好吃！再来一碗！（此时正在开会）",
+        "你的安慰方式是让对方也着起来"
+      ],
+      "flaw": "永远在燃烧，忘了自己也会累",
+      "quote": "我不会让在场任何人死。",
+      "breathing": "炎之呼吸",
+      "radar": {
+        "战力": 98,
+        "社交": 93,
+        "心软": 72,
+        "省电": 5
+      },
+      "bestMatch": {
+        "id": "inosuke",
+        "code": "FAH",
+        "name": "嘴平伊之助",
+        "reason": "你喊一句，他能吼回三句，气氛直接拉满"
+      },
+      "clash": {
+        "id": "shinobu",
+        "code": "TAS",
+        "name": "蝴蝶忍",
+        "reason": "你在大声说话，她在微笑看你，你突然有点心虚"
+      },
+      "shareText": "我是 FOH·炼狱杏寿郎｜别怕，我嗓门大到能救你"
+    },
+    {
+      "id": "zenitsu",
+      "code": "TOS",
+      "codeCn": "巧·社·柔",
+      "name": "我妻善逸",
+      "nickname": "睡眠系战神",
+      "emoji": "⚡",
+      "color": "#F5C518",
+      "priority": 3,
+      "hidden": false,
+      "vector": {
+        "blade": "T",
+        "social": "O",
+        "aura": "S"
+      },
+      "tagline": "醒着怂成狗，睡着六亲不认",
+      "description": "你是全场音量最大的那个，一边喊我不行一边把活干完。看起来在躺平，实际上感知点满，谁的情绪不对你第一个听出来。真正的实力锁在「必须上」的那一刻，一睁眼就是一刀，事后完全不记得。你的温柔很软，你的爆发很硬——所以别人永远低估你。",
+      "traits": [
+        "感知力超纲",
+        "关键时刻开大",
+        "嘴强王者"
+      ],
+      "memes": [
+        "我不是不行，我只是在等睡着",
+        "平时求人，战时封神"
+      ],
+      "flaw": "靠惊恐驱动，不到最后一秒不动",
+      "quote": "我做不到啊——（然后做到了）",
+      "breathing": "雷之呼吸 · 壹之型（一招够用版）",
+      "radar": {
+        "战力": 85,
+        "社交": 80,
+        "心软": 88,
+        "省电": 65
+      },
+      "bestMatch": {
+        "id": "nezuko",
+        "code": "FAS",
+        "name": "灶门祢豆子",
+        "reason": "你单方面热烈，她单方面无视，这就是恋爱"
+      },
+      "clash": {
+        "id": "inosuke",
+        "code": "FAH",
+        "name": "嘴平伊之助",
+        "reason": "他打你，你喊他，循环播放"
+      },
+      "shareText": "我是 TOS·我妻善逸｜醒着怂成狗，睡着六亲不认"
+    },
+    {
+      "id": "mitsuri",
+      "code": "TOH",
+      "codeCn": "巧·社·硬",
+      "name": "甘露寺蜜璃",
+      "nickname": "粉红战神",
+      "emoji": "💗",
+      "color": "#F26CA7",
+      "priority": 4,
+      "hidden": false,
+      "vector": {
+        "blade": "T",
+        "social": "O",
+        "aura": "H"
+      },
+      "tagline": "嘴上说想谈恋爱，手上能把人抡飞",
+      "description": "笑眯眯说「我不太会」，然后一抬手把人连人带墙一起送走。喜欢就大声说，讨厌就写脸上，撒娇和发力可以同时进行。你是社交场的暖场王，也是战场上最难抓的那个：招式软、角度刁，别人以为你在跳舞，其实你在拆人。你的执念是被爱，你的战斗力也来自被爱。",
+      "traits": [
+        "萌与力量并存",
+        "直球表达",
+        "暖场王者"
+      ],
+      "memes": [
+        "我力气很小啦（墙：你确定？）",
+        "对象可以没有，饭必须有"
+      ],
+      "flaw": "情绪上头时容易用力过猛",
+      "quote": "我会一直喜欢我喜欢的人！",
+      "breathing": "恋之呼吸",
+      "radar": {
+        "战力": 94,
+        "社交": 96,
+        "心软": 80,
+        "省电": 20
+      },
+      "bestMatch": {
+        "id": "giyu",
+        "code": "TAH",
+        "name": "富冈义勇",
+        "reason": "你负责说，他负责听（虽然脸没表情）"
+      },
+      "clash": {
+        "id": "nezuko",
+        "code": "FAS",
+        "name": "灶门祢豆子",
+        "reason": "你想聊天，她只想安静，最后你俩一起沉默"
+      },
+      "shareText": "我是 TOH·甘露寺蜜璃｜嘴上说想谈恋爱，手上能把人抡飞"
+    },
+    {
+      "id": "nezuko",
+      "code": "FAS",
+      "codeCn": "直·独·柔",
+      "name": "灶门祢豆子",
+      "nickname": "箱中待机",
+      "emoji": "🎀",
+      "color": "#E85D75",
+      "priority": 5,
+      "hidden": false,
+      "vector": {
+        "blade": "F",
+        "social": "A",
+        "aura": "S"
+      },
+      "tagline": "一句话不说，一脚踹开所有麻烦",
+      "description": "存在感低，杀伤力高。不吵不闹待在角落，别人以为你在放空，其实你在攒力。省电模式常年开启，能不出声就不出声；可真要护人，你不需要台词，直接上脚。你的温柔藏在行动里，嘴上一个字都不给——所以你一开口，全场都会安静。",
+      "traits": [
+        "省电模式常开",
+        "话少事多",
+        "护人靠行动"
+      ],
+      "memes": [
+        "我不说话，不代表我没在算",
+        "箱子里待机，出来就是一脚"
+      ],
+      "flaw": "情绪不上脸，容易被误会冷淡",
+      "quote": "（沉默）（点头）（一脚）",
+      "breathing": "血鬼术 · 爆血（没有呼吸法，纯物理）",
+      "radar": {
+        "战力": 90,
+        "社交": 18,
+        "心软": 93,
+        "省电": 95
+      },
+      "bestMatch": {
+        "id": "zenitsu",
+        "code": "TOS",
+        "name": "我妻善逸",
+        "reason": "他吵他的，你安静你的，居然还挺配"
+      },
+      "clash": {
+        "id": "mitsuri",
+        "code": "TOH",
+        "name": "甘露寺蜜璃",
+        "reason": "她太热情，你只想回箱子"
+      },
+      "shareText": "我是 FAS·灶门祢豆子｜一句话不说，一脚踹开所有麻烦"
+    },
+    {
+      "id": "inosuke",
+      "code": "FAH",
+      "codeCn": "直·独·硬",
+      "name": "嘴平伊之助",
+      "nickname": "野生莽夫",
+      "emoji": "🐗",
+      "color": "#4A5A6A",
+      "priority": 6,
+      "hidden": false,
+      "vector": {
+        "blade": "F",
+        "social": "A",
+        "aura": "H"
+      },
+      "tagline": "思考是什么？能吃吗？",
+      "description": "你从不内耗，因为你从不思考。想干就干，想喊就喊，规则在你眼里只是别人的建议。战力惊人、恢复力惊人、脸皮也惊人，别人还在讨论方案，你已经把方案拆了。你的直给偶尔会撞到人，但没人真的讨厌你——因为你确实没坏心，只是确实不讲道理。",
+      "traits": [
+        "零内耗",
+        "莽穿一切",
+        "野性直觉满级"
+      ],
+      "memes": [
+        "先打了再说，打不过再想办法",
+        "你说得对，但我已经打完了"
+      ],
+      "flaw": "不看说明书，也不看别人脸色",
+      "quote": "猪突猛进！！",
+      "breathing": "兽之呼吸",
+      "radar": {
+        "战力": 99,
+        "社交": 40,
+        "心软": 55,
+        "省电": 70
+      },
+      "bestMatch": {
+        "id": "kyojuro",
+        "code": "FOH",
+        "name": "炼狱杏寿郎",
+        "reason": "两个嗓门大户，互相成就"
+      },
+      "clash": {
+        "id": "zenitsu",
+        "code": "TOS",
+        "name": "我妻善逸",
+        "reason": "打与被打的永恒循环"
+      },
+      "shareText": "我是 FAH·嘴平伊之助｜思考是什么？能吃吗？"
+    },
+    {
+      "id": "shinobu",
+      "code": "TAS",
+      "codeCn": "巧·独·柔",
+      "name": "蝴蝶忍",
+      "nickname": "微笑毒舌",
+      "emoji": "🦋",
+      "color": "#7B5EA7",
+      "priority": 7,
+      "hidden": false,
+      "vector": {
+        "blade": "T",
+        "social": "A",
+        "aura": "S"
+      },
+      "tagline": "我在笑，但我已经在算你的血量",
+      "description": "你的温柔是有技术含量的。永远微笑、永远礼貌，但每句话都精确切中要害，听完的人要回家想三天。你不硬碰，你绕后、下毒、等时机；也不爱把情绪摊开，宁可自己消化。你护人的方式很安静——不喊口号，把事办完，还顺手把对方的气也顺了。",
+      "traits": [
+        "笑里藏刀（褒义）",
+        "战术大师",
+        "情绪自理"
+      ],
+      "memes": [
+        "我没有生气哦（已经在配毒）",
+        "微笑是最好的护甲"
+      ],
+      "flaw": "什么都自己扛，不太让人靠近",
+      "quote": "要加油哦～（对方后背发凉）",
+      "breathing": "虫之呼吸",
+      "radar": {
+        "战力": 88,
+        "社交": 62,
+        "心软": 75,
+        "省电": 60
+      },
+      "bestMatch": {
+        "id": "tanjiro",
+        "code": "FOS",
+        "name": "灶门炭治郎",
+        "reason": "他哄人，你办事，温柔分工明确"
+      },
+      "clash": {
+        "id": "kyojuro",
+        "code": "FOH",
+        "name": "炼狱杏寿郎",
+        "reason": "他的音量会让你很想配一瓶毒"
+      },
+      "shareText": "我是 TAS·蝴蝶忍｜我在笑，但我已经在算你的血量"
+    },
+    {
+      "id": "giyu",
+      "code": "TAH",
+      "codeCn": "巧·独·硬",
+      "name": "富冈义勇",
+      "nickname": "面瘫社死王",
+      "emoji": "💧",
+      "color": "#2C6FB8",
+      "priority": 8,
+      "hidden": false,
+      "vector": {
+        "blade": "T",
+        "social": "A",
+        "aura": "H"
+      },
+      "tagline": "我不是讨厌你，我只是面部肌肉退休了",
+      "description": "你的实力和表达能力严重不匹配。话少、脸冷、一开口就出事，明明想关心人，说出来像在下判决。你不擅长社交也不打算学，独来独往、效率至上，遇事第一反应是我自己解决。但被你划进自己人范围的人，你会默默站到最后——只是永远不会说出口。",
+      "traits": [
+        "面瘫但可靠",
+        "社交事故现场",
+        "行动代替语言"
+      ],
+      "memes": [
+        "我只是想说我没事（全场沉默）",
+        "「我和你们不一样」（他其实想说谢谢）"
+      ],
+      "flaw": "嘴硬到把好意说成伤害",
+      "quote": "……（沉默三秒，然后救了你）",
+      "breathing": "水之呼吸 · 凪",
+      "radar": {
+        "战力": 93,
+        "社交": 22,
+        "心软": 70,
+        "省电": 85
+      },
+      "bestMatch": {
+        "id": "mitsuri",
+        "code": "TOH",
+        "name": "甘露寺蜜璃",
+        "reason": "她一个人能把对话撑完，你只需要点头"
+      },
+      "clash": {
+        "id": "tanjiro",
+        "code": "FOS",
+        "name": "灶门炭治郎",
+        "reason": "他一句句关心你，你一句句把天聊死"
+      },
+      "shareText": "我是 TAH·富冈义勇｜我不是讨厌你，我只是面部肌肉退休了"
+    },
+    {
+      "id": "muzan",
+      "code": "BOSS",
+      "codeCn": "老板",
+      "name": "鬼舞辻无惨",
+      "nickname": "千年老板",
+      "emoji": "🩸",
+      "color": "#B1123C",
+      "priority": 99,
+      "hidden": true,
+      "vector": null,
+      "tagline": "所有人都在研究怎么弄死你",
+      "description": "恭喜，你抽到了隐藏款。你的核心技能是让别人去做：布置任务、催进度、不满意就换人，效率极高，人缘极低。你不喜欢晒太阳、不喜欢被质疑、也不喜欢听为什么。你确实很强，但你的团队正在集体研究怎么让你下线。",
+      "traits": [
+        "指挥型人格",
+        "情绪稳定到可怕",
+        "全员想刀你"
+      ],
+      "memes": [
+        "这活你来做，做不好我换人",
+        "我不怕鬼，我怕太阳和绩效考核"
+      ],
+      "flaw": "把身边的人当耗材，最后没人替你挡太阳",
+      "quote": "你们……都在想什么？",
+      "breathing": "无（毕竟晒到太阳会出事）",
+      "radar": {
+        "战力": 97,
+        "社交": 10,
+        "心软": 5,
+        "省电": 30
+      },
+      "bestMatch": null,
+      "clash": {
+        "id": "everyone",
+        "code": "-",
+        "name": "整个鬼杀队",
+        "reason": "你没有队友，只有员工和一个正在组队的复仇计划"
+      },
+      "unlock": {
+        "eggPointsAtLeast": 3,
+        "hint": "在几个人类浓度过高的问题上，连续选择「让他们去办」",
+        "rarityApprox": "约 3%"
+      },
+      "revealText": "检测到异常气息 —— 你身上飘着三股打工人的怨气",
+      "shareText": "我抽到了隐藏款 BOSS·鬼舞辻无惨｜所有人都在研究怎么弄死我"
+    }
+  ],
+  "scoring": {
+    "version": "1.0",
+    "dimensionOrder": [
+      "blade",
+      "social",
+      "aura"
+    ],
+    "inputs": {
+      "answers": "Array<optionId>，或 Array<{ questionId: string, optionId: string }>",
+      "note": "每题单选；optionId 全局唯一，可直接作为索引键。"
+    },
+    "answerRule": "把所选 option.effects 里各维度的数值逐项累加，得到 scores = { blade, social, aura }。",
+    "poleRule": {
+      "positive": "score > 0 时取该维度 positive.code",
+      "negative": "score < 0 时取该维度 negative.code",
+      "zero": "score == 0 时先看该维度 anchorQuestionId 那一题的作答：所选 option.effects[该维度] > 0 取 positive、< 0 取 negative",
+      "zeroFallback": "锚点题在该维度权重仍为 0 时，才用该维度的 tieBreakDefault"
+    },
+    "codeRule": "按 dimensionOrder 顺序拼接三个极码，得到 3 位结果码，例如 FOS = 直球 + 社牛 + 心软。",
+    "eggRule": {
+      "counter": "累加所选 option.egg（缺省记为 0），得到 eggPoints。",
+      "unlock": "eggPoints >= types[hidden=true].unlock.eggPointsAtLeast（当前为 3）",
+      "priority": "满足解锁条件时直接返回隐藏类型，覆盖普通结果码匹配；未满足时 egg 选项不影响任何维度分数。"
+    },
+    "typeMatch": "在 hidden === false 的类型中查找 code === 结果码 的那一条。",
+    "fallback": {
+      "strategy": "hammingNearest",
+      "detail": "结果码与类型码逐位比较，取汉明距离最小的可见类型；距离相同时 priority 数值小的优先。",
+      "note": "8 个可见类型正好铺满 3 位二进制组合，正常答题不会走到 fallback；仅用于未来扩题或改轴时兜底。"
+    },
+    "normalization": {
+      "formula": "normalized = round(score / maxAbsScore * 100)",
+      "maxAbsScore": 16,
+      "detail": "每个维度最多 4 道主题目（±2）加 8 次副影响（±1），绝对值上限 16，可直接映射成 -100 ~ 100 的雷达图或进度条。"
+    },
+    "similarity": {
+      "formula": "1 - hamming(结果码, type.code) / dimensionCount",
+      "detail": "用于结果页展示「其他角色的匹配度」，隐藏类型不参与计算。",
+      "precision": 2
+    },
+    "output": {
+      "typeId": "string，如 tanjiro",
+      "code": "string，如 FOS；隐藏款固定为 BOSS",
+      "codeCn": "string，如 直·社·柔",
+      "name": "string，角色名",
+      "hidden": "boolean",
+      "eggPoints": "number",
+      "scores": {
+        "blade": "number",
+        "social": "number",
+        "aura": "number"
+      },
+      "dimensions": [
+        {
+          "key": "blade",
+          "score": "number",
+          "normalized": "number",
+          "pole": "F | T | ..."
+        }
+      ],
+      "type": "object，命中的完整类型对象（供结果页直接渲染）",
+      "similarities": [
+        {
+          "typeId": "string",
+          "value": "number"
+        }
+      ]
+    },
+    "pseudoCode": [
+      "// 预处理：optionIndex = { [optionId]: option }，dimensionOrder = scoring.dimensionOrder，dimensionIndex = { [key]: dimension }",
+      "// answers 统一成 { questionId: optionId } 映射后计分",
+      "const answersByQuestion = Object.fromEntries(answers.map((a) => [a.questionId, a.optionId]));",
+      "const scores = { blade: 0, social: 0, aura: 0 };",
+      "let eggPoints = 0;",
+      "for (const optionId of Object.values(answersByQuestion)) {",
+      "  const opt = optionIndex[optionId];",
+      "  for (const key of dimensionOrder) scores[key] += opt.effects?.[key] ?? 0;",
+      "  eggPoints += opt.egg ?? 0;",
+      "}",
+      "const code = dimensionOrder.map((key) => {",
+      "  const dim = dimensionIndex[key];",
+      "  if (scores[key] > 0) return dim.positive.code;",
+      "  if (scores[key] < 0) return dim.negative.code;",
+      "  const anchor = optionIndex[answersByQuestion[dim.anchorQuestionId]];",
+      "  const anchorEffect = anchor?.effects?.[key] ?? 0;",
+      "  if (anchorEffect > 0) return dim.positive.code;",
+      "  if (anchorEffect < 0) return dim.negative.code;",
+      "  return dim.tieBreakDefault;",
+      "}).join('');",
+      "const hidden = types.find((t) => t.hidden);",
+      "if (hidden && eggPoints >= hidden.unlock.eggPointsAtLeast) return { type: hidden, code: 'BOSS', scores, eggPoints };",
+      "const visible = types.filter((t) => !t.hidden);",
+      "const type = visible.find((t) => t.code === code)",
+      "  ?? visible.slice().sort((a, b) => hamming(a.code, code) - hamming(b.code) || a.priority - b.priority)[0];",
+      "return { type, code, scores, eggPoints };"
+    ]
+  }
+};
+
+/* ---------- 索引与状态 ---------- */
+const dims = DATA.dimensions;
+const dimKeys = DATA.scoring.dimensionOrder;
+const dimByKey = Object.fromEntries(dims.map((d) => [d.key, d]));
+const optionIndex = {};
+DATA.questions.forEach((q) => q.options.forEach((o) => { optionIndex[o.id] = o; }));
+const visibleTypes = DATA.types.filter((t) => !t.hidden);
+const hiddenType = DATA.types.find((t) => t.hidden);
+const app = document.getElementById('app');
+const state = { screen: 'cover', index: 0, answers: {}, lastResult: null };
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function hamming(a, b) {
+  const len = Math.max(a.length, b.length);
+  let n = 0;
+  for (let i = 0; i < len; i++) if (a[i] !== b[i]) n++;
+  return n;
+}
+
+function setAccent(hex) {
+  const root = document.documentElement.style;
+  root.setProperty('--accent', hex);
+  root.setProperty('--accent-soft', hex + '1c');
+}
+
+/* ---------- 计分：完全按 scoring 规则实现 ---------- */
+function compute() {
+  const scores = Object.fromEntries(dimKeys.map((k) => [k, 0]));
+  let eggPoints = 0;
+  DATA.questions.forEach((q) => {
+    const id = state.answers[q.id];
+    if (!id) return;
+    const o = optionIndex[id];
+    dimKeys.forEach((k) => { scores[k] += (o.effects && o.effects[k]) || 0; });
+    eggPoints += o.egg || 0;
+  });
+
+  const poles = {};
+  const code = dimKeys.map((k) => {
+    const d = dimByKey[k];
+    let pole;
+    if (scores[k] > 0) pole = d.positive.code;
+    else if (scores[k] < 0) pole = d.negative.code;
+    else {
+      const anchorId = state.answers[d.anchorQuestionId];
+      const anchor = anchorId ? optionIndex[anchorId] : null;
+      const eff = anchor && anchor.effects ? (anchor.effects[k] || 0) : 0;
+      pole = eff > 0 ? d.positive.code : eff < 0 ? d.negative.code : d.tieBreakDefault;
+    }
+    poles[k] = pole;
+    return pole;
+  }).join('');
+
+  const unlocked = !!hiddenType && eggPoints >= hiddenType.unlock.eggPointsAtLeast;
+  let type = unlocked ? hiddenType : visibleTypes.find((t) => t.code === code) || null;
+  if (!type) {
+    type = visibleTypes
+      .slice()
+      .sort((a, b) => hamming(a.code, code) - hamming(b.code, code) || a.priority - b.priority)[0];
+  }
+  const similarities = visibleTypes
+    .map((t) => ({ type: t, value: Number((1 - hamming(code, t.code) / dimKeys.length).toFixed(2)) }))
+    .sort((a, b) => b.value - a.value);
+
+  return { scores, eggPoints, poles, code, type, unlocked, similarities };
+}
+
+/* ---------- 渲染：封面 / 答题 ---------- */
+function render() {
+  if (state.screen === 'cover') renderCover();
+  else if (state.screen === 'quiz') renderQuestion();
+  else if (state.screen === 'reveal') renderReveal();
+  else renderResult();
+  window.scrollTo(0, 0);
+}
+
+function renderCover() {
+  const c = DATA.meta.copy;
+  setAccent('#E8452B');
+  app.innerHTML = `<section class="card cover">
+    <span class="kicker">${esc(DATA.meta.theme)}</span>
+    <div class="cover-emoji">⚔️</div>
+    <h1>${esc(c.coverTitle)}</h1>
+    <p class="sub">${esc(c.coverSubtitle)}</p>
+    <p class="intro">${esc(c.intro)}</p>
+    <div class="meta-chips">${DATA.meta.tags.slice(0, 3).map((t) => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+    <button class="btn btn-primary" data-action="start">${esc(c.startButton)}</button>
+    <p class="footnote">${DATA.questions.length} 题 · 约 ${DATA.meta.estimatedSeconds} 秒 · 结果仅供娱乐</p>
+  </section>`;
+}
+
+function renderQuestion() {
+  const q = DATA.questions[state.index];
+  const total = DATA.questions.length;
+  const dim = dimByKey[q.dimension];
+  const picked = state.answers[q.id];
+  const progress = Math.round((state.index / total) * 100);
+  app.innerHTML = `<section class="card">
+    <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+    <div class="progress-text">
+      <span>${esc(DATA.meta.copy.progress.replace('{index}', state.index + 1).replace('{total}', total))}</span>
+      <span class="dim-tag">${esc(dim.name)}</span>
+    </div>
+    <p class="q-scene">${esc(q.scene)}</p>
+    <h2 class="q-title">${esc(q.title)}</h2>
+    <div class="options">
+      ${q.options.map((o, i) => `<button class="option" data-action="pick" data-option="${o.id}"${picked === o.id ? ' style="border-color:var(--accent);background:#fff"' : ''}>
+        <span class="idx">${'ABCDE'[i]}</span><span class="txt">${esc(o.text)}</span>
+      </button>`).join('')}
+    </div>
+    <div class="q-nav">
+      ${state.index > 0 ? '<button class="btn-ghost" data-action="back">← 上一题</button>' : '<span></span>'}
+      <span class="hint">键盘 1-${q.options.length} 也可以选</span>
+    </div>
+  </section>`;
+}
+/* ---------- 渲染：隐藏款揭晓 / 结果 ---------- */
+function renderReveal() {
+  const t = hiddenType;
+  setAccent(t.color);
+  app.innerHTML = `<section class="card reveal">
+    <div class="glitch">${esc(DATA.meta.copy.hiddenLead)}</div>
+    <div class="big">🩸</div>
+    <p>${esc(t.revealText)}</p>
+    <button class="btn btn-primary" data-action="reveal">看看是谁</button>
+  </section>`;
+}
+
+function renderResult() {
+  const r = state.lastResult;
+  const t = r.type;
+  setAccent(t.color);
+
+  const axes = dimKeys.map((k) => {
+    const d = dimByKey[k];
+    const ratio = Math.max(-1, Math.min(1, r.scores[k] / d.maxAbsScore));
+    const left = ratio >= 0 ? 50 : 50 + ratio * 50;
+    const width = Math.abs(ratio) * 50;
+    return `<div class="axis">
+      <div class="axis-head"><span>${esc(d.negative.label)}</span><b>${esc(d.name)}</b><span>${esc(d.positive.label)}</span></div>
+      <div class="axis-track">
+        <div class="axis-fill" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></div>
+        <div class="axis-mid"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const radar = Object.entries(t.radar).map(([k, v]) => `<div class="row">
+      <span class="label">${esc(k)}</span>
+      <span class="track"><span class="fill" style="display:block;width:${v}%"></span></span>
+      <span class="val">${v}</span>
+    </div>`).join('');
+
+  const matchCard = (label, ref) => (ref
+    ? `<div class="match-card"><div class="match-label">${label}</div>
+        <div class="who">${esc(ref.name)}${ref.code && ref.code !== '-' ? ' · ' + esc(ref.code) : ''}</div>
+        <div class="why">${esc(ref.reason)}</div></div>`
+    : '');
+
+  const sims = r.similarities
+    .filter((s) => s.type.id !== t.id)
+    .slice(0, 3)
+    .map((s) => {
+      const p = Math.round(s.value * 100);
+      return `<div class="row">
+        <div class="top"><span>${esc(s.type.emoji)} ${esc(s.type.name)}</span><span>${p}%</span></div>
+        <div class="bar"><i style="width:${p}%"></i></div>
+      </div>`;
+    }).join('');
+
+  const eggNote = !r.unlocked && r.eggPoints > 0
+    ? `<p class="hint-line">检测到 ${r.eggPoints}/${hiddenType.unlock.eggPointsAtLeast} 分「老板味」……差一点点就解锁隐藏款。</p>`
+    : '';
+
+  app.innerHTML = `<section class="card">
+    <div class="hero">
+      <div class="hero-emoji">${t.emoji}</div>
+      <div class="hero-name">${esc(t.name)}</div>
+      <div class="hero-nick">${esc(t.nickname)}</div>
+      <div class="code-badge">${esc(t.code)} · ${esc(t.codeCn)}</div>
+    </div>
+    <p class="tagline">${esc(t.tagline)}</p>
+    ${eggNote}
+    <div class="section"><h3>你这个人</h3><p>${esc(t.description)}</p></div>
+    <div class="section"><h3>人格关键词</h3><div class="chips">${t.traits.map((x) => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>
+    <div class="section"><h3>你被玩梗的样子</h3><ul class="memes">${t.memes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div class="section"><h3>你的雷点</h3><p>${esc(t.flaw)}</p></div>
+    <div class="section"><h3>你的台词</h3><p class="quote">${esc(t.quote)}</p><p class="hint-line">呼吸法：${esc(t.breathing)}</p></div>
+    <div class="section"><h3>四维小雷达</h3><div class="radar">${radar}</div></div>
+    <div class="section"><h3>你的三轴坐标</h3><div class="axes">${axes}</div></div>
+    <div class="section"><h3>最佳队友 / 相爱相杀</h3><div class="match">${matchCard('最佳队友', t.bestMatch)}${matchCard('相爱相杀', t.clash)}</div></div>
+    <div class="section"><h3>还有谁跟你像</h3><div class="sim">${sims}</div></div>
+    <div class="section"><h3>分享文案</h3><div class="share">${esc(t.shareText + '\n' + DATA.meta.tags.join(' '))}</div></div>
+    <div class="actions">
+      <button class="btn btn-primary" data-action="copy">复制分享文案</button>
+      <div class="row2">
+        <button class="btn btn-soft" data-action="restart">再测一次</button>
+        <button class="btn btn-soft" data-action="cover">回到封面</button>
+      </div>
+    </div>
+    <p class="disclaimer">${esc(DATA.meta.disclaimer)}</p>
+  </section>`;
+}
+/* ---------- 交互 ---------- */
+function goQuiz() {
+  state.screen = 'quiz';
+  state.index = 0;
+  state.answers = {};
+  state.lastResult = null;
+  render();
+}
+
+function advance(optionId) {
+  const q = DATA.questions[state.index];
+  state.answers[q.id] = optionId;
+  if (state.index < DATA.questions.length - 1) {
+    state.index += 1;
+    render();
+    return;
+  }
+  const r = compute();
+  state.lastResult = r;
+  state.screen = r.unlocked ? 'reveal' : 'result';
+  render();
+}
+
+async function copyText(text, btn) {
+  const label = btn.textContent;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else throw new Error('fallback');
+  } catch (err) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e2) { /* 忽略 */ }
+    ta.remove();
+  }
+  btn.textContent = '已复制 ✓';
+  setTimeout(() => { btn.textContent = label; }, 1800);
+}
+
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === 'start' || action === 'restart') goQuiz();
+  else if (action === 'pick') advance(el.dataset.option);
+  else if (action === 'back') {
+    if (state.index > 0) { state.index -= 1; render(); }
+  } else if (action === 'reveal') {
+    state.screen = 'result';
+    render();
+  } else if (action === 'cover') {
+    state.screen = 'cover';
+    state.index = 0;
+    state.answers = {};
+    state.lastResult = null;
+    render();
+  } else if (action === 'copy') {
+    if (!state.lastResult) return;
+    copyText(state.lastResult.type.shareText + '\n' + DATA.meta.tags.join(' '), el);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (state.screen === 'cover' && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    goQuiz();
+  } else if (state.screen === 'quiz' && /^[1-9]$/.test(e.key)) {
+    const btn = app.querySelectorAll('.option')[Number(e.key) - 1];
+    if (btn) btn.click();
+  }
+});
+
+render();
+</script>
+</body>
+</html>

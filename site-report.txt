@@ -1,0 +1,17 @@
+=== 静态站自检 ===
+服务地址: http://127.0.0.1:51785
+  ✓ GET / 返回 200
+  ✓ Content-Type 为 text/html
+  ✓ 页面包含封面标题
+  ✓ 页面包含分享卡片 meta
+  ✓ 页面包含 theme-color
+  ✓ 没有残留 __BTI_DATA__ 占位符
+  ✓ 页面体积 49.0 KB（单文件）
+  ✓ 未知路径返回 404
+  ✓ 目录穿越请求被拦截
+  ✓ 穿越请求没有泄露模板源码
+  ✓ 产物存在: dist/index.html
+  ✓ 产物存在: play.html
+  ✓ 产物存在: demon-slayer-bti.json
+
+全部通过 ✓

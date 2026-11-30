@@ -1,0 +1,15 @@
+{
+  "name": "kny-bti",
+  "version": "1.0.0",
+  "private": true,
+  "description": "鬼灭之刃角色测试（BTI）：结构化测试数据 + 本地试玩页 + 校验脚本",
+  "scripts": {
+    "build": "node build-player.js",
+    "play": "node build-player.js",
+    "serve": "node serve.js",
+    "validate": "node validate-bti.js",
+    "smoke": "node smoke-test.js",
+    "test:player": "node player-runtime-test.js",
+    "test:site": "node site-test.js"
+  }
+}
