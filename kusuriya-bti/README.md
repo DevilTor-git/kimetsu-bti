@@ -1,0 +1,72 @@
+# 药屋少女的呢喃 · YBTI（内容阶段）
+
+按 `lov-xbti-creator` 的 `references/xbti-data-format.md` 契约产出的内容数据，**尚未接工程**（React + Vite 渲染层待定）。
+
+## 文件
+
+| 文件 | 说明 |
+| --- | --- |
+| `src/data/dimensions.js` | 5 模型 × 3 子维度 = 15 维，含 L/M/H 解释文案 |
+| `src/data/questions.js` | 30 道主题目（每维 2 题，3 选项，值 1/2/3）+ 2 道隐藏款触发题 |
+| `src/data/types.js` | 17 张卡（15 正常 + 1 隐藏 + 1 兜底）、`TYPE_IMAGES`、`NORMAL_TYPES`（15 个 pattern） |
+| `validate-content.js` | 契约校验 + 3 万次随机作答模拟，输出 `content-report.txt` |
+| `content-report.txt` | 最近一次校验报告（UTF-8） |
+| `make-summary.js` | 生成人类可读审阅稿 |
+| `content-summary.md` | 审阅稿：15 维表 + 30 题清单 + 16 型卡表 + 计分规则 |
+| `expand-desc.js` | 一次性脚本：把 desc 补到 200 字以上（已执行，可留作参考） |
+
+## 两种产物
+
+| 产物 | 用途 | 依赖 |
+| --- | --- | --- |
+| `play.html` | **单文件试玩版**，双击即玩（数据已内联） | 无 |
+| `src/**` + `index.html` + `vite.config.mjs` | 标准 React + Vite 工程（可继续开发/部署） | 需 `npm install` |
+
+```powershell
+node build-play.js     # 用 src/data 重新生成 play.html
+node test-play.js      # DOM 沙箱跑一遍点击流程（13 项断言）
+node test-scoring.js   # 计分逻辑单测（16 项断言）
+node validate-content.js
+npm install && npm run dev   # React 版（默认 http://localhost:5176）
+```
+
+> ⚠️ 本机执行 `npm install` 时 `esbuild` 的 postinstall 会报 `0xC0000142` + `EPERM`（环境限制，不是代码问题），所以这里只验证了单文件版与计分逻辑；React 版请在本地或 CI 里构建。
+
+## 工程结构
+
+```
+kusuriya-bti/
+├── index.html            # Vite 入口
+├── vite.config.mjs
+├── package.json
+├── play.html             # 生成的单文件试玩版
+├── player-template.html  # 单文件版模板（__CSS__ / __BTI_DATA__ 占位）
+├── build-play.js
+├── test-play.js / test-scoring.js / validate-content.js
+├── content-summary.md / content-report.txt
+└── src/
+    ├── main.jsx / App.jsx / index.css
+    ├── components/{IntroScreen,TestScreen,ResultScreen}.jsx
+    ├── logic/scoring.js
+    └── data/{dimensions,questions,types,branding}.js
+```
+
+## 校验结果（最近一次）
+
+- 结构 / 维度配平（每维 2 题）/ pattern 覆盖 / 计分链路：**全部通过，0 错误 0 警告**
+- pattern 最小距离 6，中位 13，最大 25（15 个正常型互不重叠）
+- 随机作答模拟：各型占比 2.97%–11.90%，隐藏款 3.61%，走兜底 0.26%
+
+## 设计说明
+
+- **15 维**：药理（求知/实证/风险）、人心（读人/共情/社交）、权谋（主动/规则/藏锋）、表达（直球/外放/幽默）、生存（野心/冒险/独处）
+- **16 型**：10 位角色（猫猫、壬氏、玉叶妃、阿多妃、梨花妃、里树妃、小兰、高顺、罗汉、罗门）+ 5 个身份原型（试毒侍女、药房学徒、后宫密探、御医、宫廷商人）+ 1 个隐藏（皇帝）
+- 没用 5 个不确定的配角名，改用身份原型，避免写错角色；确认后可一键替换
+- 触发题两道，叠加大五分之一概率条件（D15 = H），隐藏命中率约 3.6%
+- 文案已避开大剧透（不写壬氏身份、不写罗汉与猫猫的关系）
+
+## 待办（工程阶段）
+
+1. 引擎：skill 包内**不含** XBTI 模板（`SKILL.md` 里的仓库是 `example.com` 占位符），需自建 Vite 工程或提供真实模板地址
+2. 头像：`TYPE_IMAGES` 已留 17 个路径，`image/*.png` 需要 `lov-image-creator` + `ZENMUX_API_KEY`
+3. `SPECIAL` 维度题目不要进 15 维累加，只用于隐藏判定（`HIDDEN_UNLOCK_RULE`）

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>药屋少女的呢喃 · YBTI 人格测试</title>
+<meta name="description" content="30 道题测你是药屋少女的呢喃里的谁：15 维模型、16 种人格、1 个隐藏款。" />
+<meta name="theme-color" content="#6E4B7E" />
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const DATA = __BTI_DATA__;
+
+const dims = DATA.dimensionOrder;
+const meta = DATA.dimensionMeta;
+const expl = DATA.DIM_EXPLANATIONS;
+const ALL = DATA.questions.concat(DATA.specialQuestions);
+const LIB = DATA.TYPE_LIBRARY;
+const PATTERNS = DATA.NORMAL_TYPES;
+const BRAND = DATA.TYPE_BRANDING;
+const FALLBACK = DATA.FALLBACK_TYPE_CODE;
+const HIDDEN = DATA.HIDDEN_TYPE_CODE;
+const RULE = DATA.HIDDEN_UNLOCK_RULE;
+const THRESHOLD = DATA.SIMILARITY_THRESHOLD;
+const MAX_DIST = dims.length * 2;
+
+const app = document.getElementById('app');
+const state = { screen: 'intro', index: 0, answers: {}, result: null };
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const brand = (code) => BRAND[code] || { emoji: '✨', color: '#6e4b7e' };
+const flat = (p) => p.replace(/-/g, '').split('');
+const DOTS = { L: 1, M: 2, H: 3 };
+
+function levelOf(sum) {
+  if (sum <= 3) return 'L';
+  if (sum === 4) return 'M';
+  return 'H';
+}
+
+function vectorOf(answers) {
+  const sums = {};
+  dims.forEach((d) => { sums[d] = 0; });
+  DATA.questions.forEach((q) => { if (typeof answers[q.id] === 'number') sums[q.dim] += answers[q.id]; });
+  return { sums, vector: dims.map((d) => levelOf(sums[d])) };
+}
+
+function dist(a, b) {
+  let n = 0;
+  for (let i = 0; i < a.length; i += 1) n += Math.abs('LMH'.indexOf(a[i]) - 'LMH'.indexOf(b[i]));
+  return n;
+}
+
+function scoreOf(answers) {
+  const { sums, vector } = vectorOf(answers);
+  const ranked = PATTERNS.map((t) => {
+    const d = dist(vector, flat(t.pattern));
+    return { code: t.code, distance: d, similarity: Number(Math.max(0, 1 - d / MAX_DIST).toFixed(2)), card: LIB[t.code] };
+  }).sort((a, b) => a.distance - b.distance);
+
+  const best = ranked[0];
+  const baseHit = RULE.questionIds.every((qid) => answers[qid] === RULE.requiredValues[qid]);
+  const alsoOk = !RULE.alsoRequires || Object.entries(RULE.alsoRequires).every(([d, lv]) => vector[dims.indexOf(d)] === lv);
+  const hidden = baseHit && alsoOk;
+  const fallback = !hidden && best.similarity < THRESHOLD;
+  const typeCode = hidden ? HIDDEN : fallback ? FALLBACK : best.code;
+
+  return { sums, vector, hidden, fallback, similarity: best.similarity, distance: best.distance, typeCode, type: LIB[typeCode], ranked };
+}
+function renderIntro() {
+  document.documentElement.style.setProperty('--accent', '#6e4b7e');
+  app.innerHTML = `<section class="card intro">
+    <span class="kicker">药屋少女的呢喃 · YBTI</span>
+    <div class="intro-emoji">🧪</div>
+    <h1>测测你是后宫里哪个人</h1>
+    <p class="sub">15 维模型 · 16 种人格 · 1 个隐藏款</p>
+    <p class="lede">${ALL.length} 道题，约 3 分钟。别装了，你闻到怪味的时候，眼睛是亮的。</p>
+    <div class="chips">
+      <span class="chip">#药屋少女的呢喃</span>
+      <span class="chip">#人格测试</span>
+      <span class="chip">#你是哪位</span>
+    </div>
+    <button class="btn btn-primary" data-action="start">开始测（试毒版）</button>
+    <p class="footnote">同人二创 · 仅供娱乐 · 不涉及关键剧情剧透</p>
+  </section>`;
+}
+
+function renderTest() {
+  const q = ALL[state.index];
+  const isSpecial = q.dim === 'SPECIAL';
+  const m = meta[q.dim];
+  const progress = Math.round((state.index / ALL.length) * 100);
+  const opts = q.options
+    .map((o, i) => `<button class="option" data-action="pick" data-value="${o.value}">
+      <span class="idx">${'ABC'[i]}</span><span class="txt">${esc(o.label)}</span></button>`)
+    .join('');
+
+  app.innerHTML = `<section class="card">
+    <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+    <div class="progress-text">
+      <span>第 ${state.index + 1} / ${ALL.length} 题</span>
+      <span class="dim-tag">${isSpecial ? '特别问题' : esc(m.model + ' · ' + m.name)}</span>
+    </div>
+    <h2 class="q-title">${esc(q.text)}</h2>
+    <div class="options">${opts}</div>
+    <div class="q-nav">
+      ${state.index > 0 ? '<button class="btn-ghost" data-action="back">← 上一题</button>' : '<span></span>'}
+      <span class="hint">键盘 1-3 也可以选</span>
+    </div>
+  </section>`;
+}
+
+function render() {
+  if (state.screen === 'intro') renderIntro();
+  else if (state.screen === 'test') renderTest();
+  else renderResult();
+  window.scrollTo(0, 0);
+}
+
+function start() {
+  state.screen = 'test';
+  state.index = 0;
+  state.answers = {};
+  state.result = null;
+  render();
+}
+
+function pick(value) {
+  const q = ALL[state.index];
+  state.answers[q.id] = Number(value);
+  if (state.index < ALL.length - 1) {
+    state.index += 1;
+    render();
+    return;
+  }
+  state.result = scoreOf(state.answers);
+  state.screen = 'result';
+  render();
+}
+function renderResult() {
+  const r = state.result;
+  const t = r.type;
+  const b = brand(r.typeCode);
+  document.documentElement.style.setProperty('--accent', b.color);
+
+  const groups = [];
+  dims.forEach((d) => {
+    const model = meta[d].model;
+    let g = groups.find((x) => x.model === model);
+    if (!g) { g = { model, dims: [] }; groups.push(g); }
+    g.dims.push(d);
+  });
+
+  const dimHtml = groups.map((g) => `<div class="model-block">
+      <div class="model-title">${esc(g.model)}</div>
+      ${g.dims.map((d) => {
+        const lv = r.vector[dims.indexOf(d)];
+        const dots = ['L', 'M', 'H'].map((x) => `<i class="dot${DOTS[x] <= DOTS[lv] ? ' on' : ''}"></i>`).join('');
+        return `<div class="dim-row">
+          <div class="dim-main"><span class="dim-name">${esc(meta[d].name)}</span><span class="dots">${dots}</span></div>
+          <div class="dim-desc">${esc(expl[d][lv])}</div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+
+  const others = r.ranked.filter((x) => x.code !== r.typeCode).slice(0, 3);
+  const simHtml = others.map((o) => {
+    const p = Math.round(o.similarity * 100);
+    return `<div class="row"><div class="top"><span>${esc(o.card.cn)}</span><span>${p}%</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div></div>`;
+  }).join('');
+
+  const share = `我是 ${t.code}·${t.cn}｜${t.intro}\n#药屋少女的呢喃 #YBTI #人格测试`;
+  const img = DATA.TYPE_IMAGES[r.typeCode];
+
+  app.innerHTML = `<section class="card">
+    <div class="hero">
+      <div class="avatar" style="position:relative">
+        <span class="avatar-emoji">${b.emoji}</span>
+        <img src="${img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+          onerror="this.remove()" onload="this.previousElementSibling.style.display='none'" />
+      </div>
+      <div class="hero-name">${esc(t.cn)}</div>
+      <div class="code-badge">${esc(t.code)}${r.hidden ? ' · 隐藏款' : ''}${r.fallback ? ' · 兜底' : ''}</div>
+    </div>
+    <p class="tagline">${esc(t.intro)}</p>
+
+    <div class="section"><h3>你这个人</h3><p>${esc(t.desc)}</p></div>
+    <div class="section"><h3>十五维画像</h3>${dimHtml}</div>
+
+    <div class="section"><h3>匹配度</h3>
+      <div class="sim">
+        <div class="row"><div class="top"><span>${esc(t.cn)}（你）</span><span>${Math.round(r.similarity * 100)}%</span></div>
+          <div class="bar"><i style="width:${Math.round(r.similarity * 100)}%"></i></div></div>
+        ${simHtml}
+      </div>
+    </div>
+
+    <div class="section"><h3>分享文案</h3><div class="share">${esc(share)}</div></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" data-action="copy" data-text="${esc(share)}">复制分享文案</button>
+      <div class="row2">
+        <button class="btn btn-soft" data-action="restart">再测一次</button>
+        <button class="btn btn-soft" data-action="home">回到首页</button>
+      </div>
+    </div>
+    <p class="disclaimer">同人二创趣味测试，非官方授权，仅供娱乐与分享。角色版权归原作者及版权方所有。</p>
+  </section>`;
+}
+async function copyText(text, btn) {
+  const label = btn.textContent;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else throw new Error('fallback');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) { /* 忽略 */ }
+    ta.remove();
+  }
+  btn.textContent = '已复制 ✓';
+  setTimeout(() => { btn.textContent = label; }, 1600);
+}
+
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === 'start' || action === 'restart') start();
+  else if (action === 'pick') pick(el.dataset.value);
+  else if (action === 'back') {
+    if (state.index > 0) { state.index -= 1; render(); }
+  } else if (action === 'home') {
+    state.screen = 'intro';
+    state.index = 0;
+    state.answers = {};
+    state.result = null;
+    render();
+  } else if (action === 'copy') {
+    copyText(el.dataset.text, el);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (state.screen === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    start();
+  }
+  if (state.screen === 'test' && /^[1-9]$/.test(e.key)) {
+    const btn = app.querySelectorAll('.option')[Number(e.key) - 1];
+    if (btn) btn.click();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
