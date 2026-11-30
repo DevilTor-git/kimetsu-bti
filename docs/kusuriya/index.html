@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>药屋少女的呢喃 · YBTI 人格测试</title>
+<meta name="description" content="30 道题测你是药屋少女的呢喃里的谁：15 维模型、16 种人格、1 个隐藏款。" />
+<meta name="theme-color" content="#6E4B7E" />
+<style>
+:root {
+  --accent: #6e4b7e;
+  --accent-soft: rgba(110, 75, 126, 0.1);
+  --ink: #2b2b33;
+  --muted: #8d8a98;
+  --line: #ece6ef;
+  --radius: 24px;
+  --gold: #c9a227;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  background: radial-gradient(120% 90% at 50% -10%, #fdf8ef 0%, #f6ecf3 45%, #eee9f7 100%);
+  display: flex;
+  justify-content: center;
+  padding: 20px 14px 52px;
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+}
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: 0 24px 50px -28px rgba(43, 43, 51, 0.42), 0 2px 8px rgba(43, 43, 51, 0.04);
+  animation: pop 0.34s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 封面 ---------- */
+.intro {
+  text-align: center;
+  padding: 32px 20px 26px;
+}
+
+.kicker {
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.intro-emoji {
+  font-size: 54px;
+  line-height: 1;
+  margin: 16px 0 6px;
+  animation: float 3.4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+h1 {
+  font-size: 27px;
+  margin: 8px 0 6px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.sub {
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 12px;
+  font-size: 13.5px;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 22px;
+}
+
+.chip {
+  font-size: 12px;
+  background: #f6f4f8;
+  color: #6f6b7c;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 15px 18px;
+  width: 100%;
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), #b07ab0);
+  box-shadow: 0 16px 28px -16px var(--accent);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-soft {
+  background: #f6f4f8;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  padding: 13px;
+}
+
+.btn-soft:hover {
+  background: #efeaf3;
+}
+
+.btn-ghost {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px 4px;
+  font-family: inherit;
+}
+
+.btn-ghost:hover {
+  color: var(--accent);
+}
+
+.footnote {
+  color: #b4b1bd;
+  font-size: 12px;
+  margin: 14px 0 0;
+}
+
+/* ---------- 答题 ---------- */
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: #f2eff4;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #c9a227);
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 18px;
+  gap: 8px;
+}
+
+.dim-tag {
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.q-title {
+  font-size: 21px;
+  margin: 0 0 18px;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  background: #faf8fb;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  padding: 14px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  transition: 0.16s ease;
+}
+
+.option:hover {
+  border-color: var(--accent);
+  background: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -16px var(--accent);
+}
+
+.option:active {
+  transform: scale(0.99);
+}
+
+.option .idx {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.option:hover .idx {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.option .txt {
+  flex: 1;
+}
+
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #b4b1bd;
+}
+
+/* ---------- 结果 ---------- */
+.hero {
+  text-align: center;
+  padding: 4px 0 0;
+}
+
+.avatar {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 12px 24px -16px var(--accent);
+}
+
+.avatar-emoji {
+  font-size: 52px;
+  line-height: 1;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-name {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.code-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+.tagline {
+  margin: 16px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--line);
+}
+
+.section h3 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.section p {
+  margin: 0;
+  font-size: 14.5px;
+}
+
+.model-block {
+  border-left: 3px solid var(--accent-soft);
+  padding-left: 12px;
+  margin-bottom: 14px;
+}
+
+.model-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+  letter-spacing: 0.06em;
+}
+
+.dim-row {
+  margin-bottom: 10px;
+}
+
+.dim-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.dim-name {
+  font-size: 13.5px;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ece7f1;
+  display: inline-block;
+}
+
+.dot.on {
+  background: var(--accent);
+}
+
+.dim-desc {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sim {
+  display: grid;
+  gap: 10px;
+}
+
+.sim .row {
+  font-size: 13px;
+}
+
+.sim .top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sim .bar {
+  height: 6px;
+  border-radius: 999px;
+  background: #f2eff4;
+  overflow: hidden;
+}
+
+.sim .bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.65;
+  border-radius: 999px;
+}
+
+.share {
+  background: #faf8fb;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #5f5b6d;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.actions .row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.disclaimer {
+  margin: 16px 0 0;
+  color: #b4b1bd;
+  font-size: 11.5px;
+  text-align: center;
+  line-height: 1.7;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: radial-gradient(120% 90% at 50% -10%, #241f2b 0%, #1c1922 60%, #15131a 100%);
+    color: #ece9f1;
+  }
+
+  .card {
+    background: #221e2b;
+  }
+
+  .option,
+  .share {
+    background: #2a2533;
+    color: #ece9f1;
+  }
+
+  .chip {
+    background: #2f2a39;
+    color: #c9c3d6;
+  }
+}
+
+
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+const DATA = {"dimensionMeta":{"D1":{"name":"D1 求知驱动","model":"药理模型"},"D2":{"name":"D2 实证倾向","model":"药理模型"},"D3":{"name":"D3 风险耐受","model":"药理模型"},"D4":{"name":"D4 读人敏锐","model":"人心模型"},"D5":{"name":"D5 共情强度","model":"人心模型"},"D6":{"name":"D6 社交能耗","model":"人心模型"},"D7":{"name":"D7 主动出手","model":"权谋模型"},"D8":{"name":"D8 规则态度","model":"权谋模型"},"D9":{"name":"D9 藏锋程度","model":"权谋模型"},"D10":{"name":"D10 直球程度","model":"表达模型"},"D11":{"name":"D11 情绪外放","model":"表达模型"},"D12":{"name":"D12 幽默感","model":"表达模型"},"D13":{"name":"D13 野心","model":"生存模型"},"D14":{"name":"D14 冒险倾向","model":"生存模型"},"D15":{"name":"D15 独处依赖","model":"生存模型"}},"dimensionOrder":["D1","D2","D3","D4","D5","D6","D7","D8","D9","D10","D11","D12","D13","D14","D15"],"DIM_EXPLANATIONS":{"D1":{"L":"够用就行，深究是别人的事。","M":"有兴趣就翻两页，没兴趣就当没听见。","H":"不弄明白，今晚别想睡。"},"D2":{"L":"谁说得顺耳我就信谁。","M":"会拿两种说法对一对。","H":"不亲自验一遍，我不签字。"},"D3":{"L":"来路不明的东西，一口不碰。","M":"先闻一闻，再决定。","H":"先尝一口，反正我会解毒。"},"D4":{"L":"别人的脸色我是真看不懂。","M":"熟人的心思还能猜个八九。","H":"他为什么这么说，我一眼就懂。"},"D5":{"L":"与我无关，别来沾边。","M":"会心疼，但不插手。","H":"他疼的时候，我也跟着疼。"},"D6":{"L":"人多的地方我有点窒息。","M":"看是谁，也看场合。","H":"越热闹我越来电。"},"D7":{"L":"等别人先动，我再看。","M":"看准了才出手。","H":"先出手，理由可以后补。"},"D8":{"L":"规矩就是规矩。","M":"能绕就绕，别被抓到。","H":"规矩是给守规矩的人定的。"},"D9":{"L":"情绪全写在脸上，藏不住。","M":"会收一半，留点余地。","H":"笑得最甜的时候，刀藏得最深。"},"D10":{"L":"绕着说，怕伤人。","M":"分人下菜碟。","H":"张嘴就是刀，还不蘸酱。"},"D11":{"L":"面瘫，内心戏演一整季。","M":"只在熟人面前炸。","H":"当场就炸，炸完就忘。"},"D12":{"L":"我说笑话，全场安静。","M":"冷不丁来一句。","H":"靠嘴活着，一天不阴阳难受。"},"D13":{"L":"安稳过日子就很好。","M":"有机会就往上走一步。","H":"我要最好的，别挡路。"},"D14":{"L":"不赌，稳一点。","M":"小赌怡情。","H":"全押，赢了再说。"},"D15":{"L":"必须有人陪着，一个人会慌。","M":"有人没人，我都能过。","H":"独处才是回血，别来打扰。"}},"questions":[{"id":"q1","dim":"D1","text":"药房里有人提起一种你从没听过的毒。","options":[{"label":"记住名字就够了，反正也轮不到我碰","value":1},{"label":"回去翻翻书，看看是哪一类","value":2},{"label":"成分、剂量、解法，不弄清今晚别睡","value":3}]},{"id":"q2","dim":"D1","text":"饭桌上有人聊起一个冷门行当。","options":[{"label":"听过就忘，跟我没关系","value":1},{"label":"追问两句，长长见识","value":2},{"label":"回去能查三个时辰，顺便做笔记","value":3}]},{"id":"q3","dim":"D2","text":"老医官和市井药贩的说法完全相反。","options":[{"label":"听老医官的，他穿得比较像懂的人","value":1},{"label":"两边都听，谁更可信信谁","value":2},{"label":"找机会自己验一遍，谁错谁尴尬","value":3}]},{"id":"q4","dim":"D2","text":"一张新药方写得天花乱坠。","options":[{"label":"别人说好就是好","value":1},{"label":"先看看上面到底写了什么","value":2},{"label":"先抓一副，自己试","value":3}]},{"id":"q5","dim":"D3","text":"桌上有一杯来历不明的酒。","options":[{"label":"一口不碰，命只有一条","value":1},{"label":"先闻一闻，再决定","value":2},{"label":"小口尝一下，反正我会配解药","value":3}]},{"id":"q6","dim":"D3","text":"要做一件可能惹祸的事，但它值得。","options":[{"label":"那就不做","value":1},{"label":"先把后果算清楚","value":2},{"label":"做了再说，出事我担","value":3}]},{"id":"q7","dim":"D4","text":"有人笑着对你说「没事」。","options":[{"label":"那就没事","value":1},{"label":"总觉得哪里不太对","value":2},{"label":"他袖口的手在抖，肯定有事","value":3}]},{"id":"q8","dim":"D4","text":"新来的同僚对你格外客气。","options":[{"label":"这人真不错","value":1},{"label":"客气得有点过头","value":2},{"label":"他有求于我，或者在防着我","value":3}]},{"id":"q9","dim":"D5","text":"一个不太熟的人被冤枉了。","options":[{"label":"跟我没关系","value":1},{"label":"心里不舒服，但不出头","value":2},{"label":"我会想办法帮他翻案","value":3}]},{"id":"q10","dim":"D5","text":"同僚熬夜做出来的东西被一句话否了。","options":[{"label":"那是他的事","value":1},{"label":"递杯热水，说句辛苦了","value":2},{"label":"陪他改到天亮","value":3}]},{"id":"q11","dim":"D6","text":"宫里摆宴，人挤人，香粉味能熏倒人。","options":[{"label":"找个角落待着，等散场","value":1},{"label":"打个招呼就撤","value":2},{"label":"人越多我越精神","value":3}]},{"id":"q12","dim":"D6","text":"连续三天有人来找你闲聊。","options":[{"label":"我想静静","value":1},{"label":"看是谁来","value":2},{"label":"正好，我也想聊","value":3}]},{"id":"q13","dim":"D7","text":"你发现有人在背后搞小动作。","options":[{"label":"装没看见","value":1},{"label":"先观察他下一步","value":2},{"label":"当场把局拆了","value":3}]},{"id":"q14","dim":"D7","text":"一件麻烦事摆在所有人面前，没人管。","options":[{"label":"等别人管","value":1},{"label":"看会不会烧到我","value":2},{"label":"我来，越快越好","value":3}]},{"id":"q15","dim":"D8","text":"宫规不许去的地方，你正好需要进去。","options":[{"label":"那就不去","value":1},{"label":"找人通融一下","value":2},{"label":"翻墙进去，别留痕","value":3}]},{"id":"q16","dim":"D8","text":"流程要走七天，但你三天就要结果。","options":[{"label":"老实等","value":1},{"label":"催一催","value":2},{"label":"绕过流程，出了事我扛","value":3}]},{"id":"q17","dim":"D9","text":"你很讨厌一个人，而他正坐在你对面。","options":[{"label":"脸色已经说明一切","value":1},{"label":"尽量少说话","value":2},{"label":"笑得比平时还甜","value":3}]},{"id":"q18","dim":"D9","text":"你被当众夸了，但这夸奖你并不想要。","options":[{"label":"直接说「不用」","value":1},{"label":"含糊过去","value":2},{"label":"顺着夸，把话引到别处","value":3}]},{"id":"q19","dim":"D10","text":"同僚做错了事，还当众嘴硬。","options":[{"label":"委婉提醒","value":1},{"label":"私下说","value":2},{"label":"当众指出，错就是错","value":3}]},{"id":"q20","dim":"D10","text":"有人问你「我是不是很没用」。","options":[{"label":"赶紧安慰","value":1},{"label":"说点场面话","value":2},{"label":"是有点，但可以改","value":3}]},{"id":"q21","dim":"D11","text":"你被冤枉了，而且还是当着很多人的面。","options":[{"label":"面无表情，回家再说","value":1},{"label":"声音会发抖","value":2},{"label":"当场就炸，炸完就忘","value":3}]},{"id":"q22","dim":"D11","text":"你收到一份很喜欢、但没表现出来的礼物。","options":[{"label":"淡淡说句谢谢","value":1},{"label":"嘴角压不住","value":2},{"label":"高兴得原地转圈","value":3}]},{"id":"q23","dim":"D12","text":"气氛突然很尴尬，所有人都低着头。","options":[{"label":"我更尴尬，只想走","value":1},{"label":"说句不痛不痒的话","value":2},{"label":"一句话把全场逗笑","value":3}]},{"id":"q24","dim":"D12","text":"有人当众阴阳你。","options":[{"label":"装没听懂","value":1},{"label":"冷冷回一句","value":2},{"label":"用更阴阳的话回敬，全场鼓掌","value":3}]},{"id":"q25","dim":"D13","text":"有个往上爬的机会，但要踩别人一脚。","options":[{"label":"不要","value":1},{"label":"看那个人是谁","value":2},{"label":"机会不等人","value":3}]},{"id":"q26","dim":"D13","text":"你被安排做一辈子的小药童。","options":[{"label":"挺好，安稳","value":1},{"label":"有点不甘心","value":2},{"label":"不行，我得往上走","value":3}]},{"id":"q27","dim":"D14","text":"一个赌局，赢面五五开。","options":[{"label":"不赌，稳一点","value":1},{"label":"小玩一把","value":2},{"label":"全押，赢了再说","value":3}]},{"id":"q28","dim":"D14","text":"一条捷径有风险，一条大路很慢。","options":[{"label":"走大路","value":1},{"label":"看时间够不够","value":2},{"label":"走捷径","value":3}]},{"id":"q29","dim":"D15","text":"忙了一整天，晚上你想怎么过？","options":[{"label":"找人吃饭聊天","value":1},{"label":"都行，看心情","value":2},{"label":"一个人在药房待到半夜","value":3}]},{"id":"q30","dim":"D15","text":"你要做一件很难的事。","options":[{"label":"拉上人一起","value":1},{"label":"看情况","value":2},{"label":"一个人更快","value":3}]}],"specialQuestions":[{"id":"special_q1","dim":"SPECIAL","text":"皇帝忽然问你：这件事，你怎么看？","options":[{"label":"认真给出方案，连风险一起说清","value":1},{"label":"先看看别人怎么说，我再补两句","value":2},{"label":"陛下圣明，您定就好","value":3}]},{"id":"special_q2","dim":"SPECIAL","text":"有人把一件不是你干的活，功劳推到你头上。","options":[{"label":"收下并道谢，反正也没人反驳","value":1},{"label":"分一半功劳给真正干活的人","value":2},{"label":"这活本来就不是我干的，你们自己分","value":3}]}],"HIDDEN_UNLOCK_RULE":{"typeCode":"MIKADO","questionIds":["special_q1","special_q2"],"requiredValues":{"special_q1":3,"special_q2":3},"alsoRequires":{"D15":"H"},"description":"两道触发题都选第 3 个选项（躺平/交出去），且 D15 独处依赖为 H 时，判定为隐藏人格「皇帝陛下」。","note":"三重条件叠加后随机命中率约 3.7%，符合隐藏款稀有度。"},"TYPE_LIBRARY":{"MAOMAO":{"code":"MAOMAO","cn":"试毒少女","intro":"先尝一口，再告诉你有没有毒","desc":"你是那种别人还在犹豫要不要碰的时候，已经小口尝完、还在记笔记的人。好奇心点满，闻到怪味会凑上去研究，看到伤口会先判断是哪种毒。说话不带缓冲，夸人和吐槽用的是同一套语气，别人被你噎住还得谢谢你。不爱社交、不喜欢被安排，但真出事了，第一个动手的是你。唯一的问题是：你对「危险」这个词的敏感度，大概只有别人的三分之一。顺带一提，你对「这个不能碰」的反应通常是先碰一下再说：别人劝你小心，你会认真点头，然后继续研究。毕竟在你看来，不知道成分的东西，比已知的毒更危险。"},"JINSHI":{"code":"JINSHI","cn":"美貌宦官","intro":"我笑的时候，局已经布好了","desc":"你长得让人放松警惕，说话让人如沐春风，然后在你最放松的时候，事情已经按你的意思办完了。极擅长读人，知道谁要面子、谁要台阶、谁能用钱解决。你不太解释自己，情绪收得很好，别人永远猜不到你在想什么。缺点是你太习惯一个人扛，连「我累了」都要包装成一句玩笑。还有：你笑起来真的很好看，危险的那种好看。更麻烦的是，你连「我没事」都说得让人心疼，于是没人敢再问第二句。你真正的软肋其实很简单：有人不需要你的安排，也愿意留下。"},"GYOKU":{"code":"GYOKU","cn":"稳准宠妃","intro":"不出手，是因为我在等你出手","desc":"你不抢话、不抢戏，但该到的东西一样没落下。看人极准，知道对谁温软、对谁客气、对谁客气得让人发毛。护短，但护得体面，不会为了护人把自己搭进去。你的温柔是有分寸的：先照顾身边的人，再照顾自己的位置，最后才轮到你自己的情绪。别人以为你好说话，其实你只是懒得跟不值得的人动手。你还有个习惯：永远把最难的活分给最靠谱的人，然后记住他熬了几个通宵。所以跟着你的人，怨气很少。你不急，但事情最后总按你的节奏发生，这点最让人服气。"},"ADUO":{"code":"ADUO","cn":"飒爽武妃","intro":"有话直说，有情直给","desc":"你是那种一开口就把场面拉到最直的人：要么现在说清，要么别说。不喜欢绕弯、不喜欢试探，觉得把话憋在心里是浪费生命。对朋友极讲义气，谁被欺负了你会第一个站出来，而且站出来就不会退。情绪写在脸上，高兴和生气都吵得很响，但气消得也快，不留隔夜仇。缺点是：你有时候太直，直得别人要缓三天。你也有软的时候，只是你软的方式是替别人挡在前面。别人说你别冲动，你会说「我知道，但我先去了」。被你护过的人，往往会记很久，也愿意替你挡回来。"},"LIHUA":{"code":"LIHUA","cn":"冷艳妃子","intro":"我不是冷，我只是不想演给你看","desc":"你不需要靠热闹确认自己的位置。说话带刺、眼神带距离，别人靠近三步就会自己退回去。你不爱解释、不屑讨好，宁可被误会也不肯低头。但你不是真的硬：你把在意的人都放在了很深的地方，只有真的走进来的人才知道你其实会照顾人、会心软、会为一句无心的话难过很久。你的高冷是护甲，不是本质。你很少主动要什么，但记性极好：谁在你落难时伸过手，你都记着；谁在你背后踩过一脚，你也记着，只是不说。你不需要别人懂，但你会记得谁试过。"},"LISHU":{"code":"LISHU","cn":"怯生生的幼妻","intro":"我不是没想法，我只是不敢说","desc":"你在人多的场合会自动缩小，声音越说越小，眼睛总在找「能不能走」。不喜欢冲突，别人一提高音量你就想道歉，哪怕错的不是你。但你不是没有判断力：你只是把想法都收在心里，反复确认安全了才敢拿出来。你很珍惜对你好的人，一点小善意就能记很久。你最需要学的，不是变强，是学会说一句「我不愿意」。你其实很会看人，只是看懂了也不敢用，怕用错。等你哪天真的把「我不愿意」说出口，全场会安静三秒。你比谁都清楚，自己有多想被看见。"},"LANLAN":{"code":"LANLAN","cn":"嘴快侍女","intro":"我什么都没想，但我全说出来了","desc":"你是全场第一个接话的人，也是第一个说漏嘴的人。心里想什么，嘴上就有什么，说完才反应过来「这话好像不该说」。情绪来得快、去得也快，前一秒还在为朋友愤愤不平，后一秒就被一块点心治愈。你不擅长算计，也不喜欢算计，觉得人跟人之间绕来绕去太累。你的可爱在于真的没坏心，你的危险也在于真的没坏心。你是那种会被全后宫记住的人，因为你说过的话，总有人替你圆回来。而你也确实值得被圆回来。好在你的好运，通常也来自这张嘴。"},"GAOSHU":{"code":"GAOSHU","cn":"寡言心腹","intro":"话不多，事都办了","desc":"你是那种会议全程只说三句话、但每句都决定走向的人。不抢功、不推责，别人吵得脸红脖子粗，你已经在心里排好了执行顺序。情绪极稳，稳到别人怀疑你有没有情绪；其实有，只是你觉得「说出来不解决问题」。你守规矩也懂分寸，知道什么该说、什么该烂在肚子里。跟你共事过的人都会有一个共同评价：靠谱。你从不抢镜，但每次出事，大家下意识找的第一个人都是你。这大概就是「靠谱」最贵的成本。你不是没有情绪，是把情绪换成了行动。"},"RAKAN":{"code":"RAKAN","cn":"疯批军师","intro":"我不是疯，我只是算得比你快","desc":"你的脑子是个过载的武器库：一件事你能同时想出七种打法，然后挑最不讲道理的那种执行。你不在乎别人怎么看你，也不觉得「体面」值得为它让路。说话极直，直得在场所有人都想找地缝；但你说完往往是对的。情绪高能、行动力爆表，对认定的事有种可怕的执念。别人躲着你，是因为他们跟不上你的速度。你的字典里没有「适可而止」，只有「再来一次」。也正因为这样，别人不敢跟你赌，也不敢跟你站一边。你只在意结果，至于过程有多难看，无所谓。"},"LUOMEN":{"code":"LUOMEN","cn":"温吞老医官","intro":"先看诊，再开方，不急着下结论","desc":"你身上有种让人自动降速的气质：说话慢、动作稳，遇到再急的事也是先问一句「怎么回事」。你不争、不抢、不站队，但只要有人受伤，你永远是第一个把手洗干净的。你懂得多，却从不拿知识压人，别人问你三次你也会答三次。你的温柔是那种不带条件的，所以也容易被消耗。要注意：照顾别人之前，先照顾自己。你相信人不会无缘无故变坏，多半是病了，或者饿了。这句话你说了几十年，后宫里居然还挺管用。你治过的人，比你说过的话多得多。"},"TASTER":{"code":"TASTER","cn":"试毒侍女","intro":"我的工作，是先替别人尝一口","desc":"你不站在台前，但你知道所有台前的事。习惯先替别人试一遍风险，再决定要不要说出口。不算特别爱社交，但和谁都能说上两句，因为你清楚信息比立场值钱。你很少表态，也很少出错，别人以为你没什么存在感，其实你手里握着不少别人不知道的事。你的安全感来自「我早就知道了」。你从不多说一句，但关键时刻，你的一句话能救一个人。代价是，你知道的秘密，比你想知道的还多。你和谁都能聊两句，但底牌永远只亮给一个人，而且那个人通常不知道。"},"APPREN":{"code":"APPREN","cn":"药房学徒","intro":"我什么都想学，什么都想试","desc":"你是那种第一天进药房就把所有抽屉都拉开看一遍的人。热情、话多、好奇心大，遇到不懂的就问，问到别人想把你赶出去。你对「专业」有种天真的崇拜，看到厉害的人眼睛会亮。做事不算稳，但学得飞快，出错也认得快。你的成长曲线很陡：三个月前还在打翻药罐，现在已经能一个人守夜了。你不怕被说笨，只怕没人教你；只要有人愿意教，你能连熬三个通宵。你的运气，通常就藏在这股笨劲里。你最大的优点是敢问，最大的缺点是问得太快，还不看场合。"},"SLEUTH":{"code":"SLEUTH","cn":"后宫密探","intro":"我不打听，我只是刚好知道","desc":"你是那种永远站在人群边缘、但每句话都听进去了的人。读人极准，谁在装、谁在怕、谁在等一个台阶，你一眼就分得清。你笑着、应着，心里已经把所有人的关系画成一张图。你不轻易站队，也不轻易交底，因为你见过太多翻脸比翻书快的场面。你的温柔很省着用，只给极少数人。你不是不信人，你只是先信证据，再信人。所以你从不生气，你只在心里默默更新那张关系图。你很少评价别人，因为你清楚评价会被转述。你知道得越多，越不爱说话。"},"PHYSIC":{"code":"PHYSIC","cn":"御医","intro":"病不会骗人，人会","desc":"你信证据多过信嘴。别人的描述你会听，但最后还是要看脉、看舌、看伤口。你做事一板一眼，流程一步都不肯少，因为你知道省掉的那一步往往就是出事的那个。你对人保持礼貌的距离，不是冷漠，是职业习惯：靠太近会判断失误。你不太会安慰人，但你会把病治好，这在你看来比什么都实在。你也有温柔的时候，那种温柔藏在「药有点苦，忍一下」里，以及你转身时替病人掖好的被角。你救人从不问值不值得，只问来不来得及，剩下的交给别人去吵。"},"MERCH":{"code":"MERCH","cn":"宫廷商人","intro":"什么都能谈，只要价码合适","desc":"你天生会算账：算钱、算人情、算时机。谁缺什么、谁有多余的、谁正急着要，你心里有一张随时更新的表。你说话风趣，场面话和真话混着说，别人听得开心，你也把事情办成了。你不太谈感情，但你对合作过的人很讲义气，因为你清楚名声也是资产。缺点是：你很难对「不划算」的事产生热情。你有个原则：不骗信任你的人，因为那是最贵的本钱。至于不太信任你的人，你只会把价开高一点。你把人情当账本记，但从不赖账，也不允许别人赖，这点很讲武德。"},"MIKADO":{"code":"MIKADO","cn":"躺赢天子","intro":"我什么都没做，江山就稳了","desc":"恭喜，你抽到了隐藏款。你的核心技能是「交给别人」：事情来了先问「谁去办」，办好了点头，办砸了换人。你情绪稳定到可怕，因为你从不觉得这些事真的需要你亲自下场。你确实不坏，只是天然相信「总会有人处理好的」。问题在于：你身边的人已经习惯了替你收拾，也习惯了不告诉你真相。顺便说一句，你的「不知道」有时候是真的不知道。而这一点，恰好是所有人最拿你没办法的地方。你的稳定，是别人加班换来的，而你是真的不知道，也不打算知道。"},"NEWBIE":{"code":"NEWBIE","cn":"药房新人","intro":"我还在学，但我很想学","desc":"你目前的状态是「什么都沾一点，什么都不算精通」。遇事不急着表态，先看别人怎么做；不是没主见，是还没找到自己要站的位置。你对新东西保持开放，也容易被更强势的人带着走。好处是可塑性强，坏处是容易被当成没有想法。等你哪天决定「这件事我要自己拿主意」，这个类型就会换掉。别急，这个类型的人后来都挺能打的。你现在缺的不是天赋，是一个让你非赢不可的理由。你现在的每一次犹豫，都在帮你排除一条不想要的路，慢一点没关系。"}},"TYPE_IMAGES":{"MAOMAO":"/image/MAOMAO.png","JINSHI":"/image/JINSHI.png","GYOKU":"/image/GYOKU.png","ADUO":"/image/ADUO.png","LIHUA":"/image/LIHUA.png","LISHU":"/image/LISHU.png","LANLAN":"/image/LANLAN.png","GAOSHU":"/image/GAOSHU.png","RAKAN":"/image/RAKAN.png","LUOMEN":"/image/LUOMEN.png","TASTER":"/image/TASTER.png","APPREN":"/image/APPREN.png","SLEUTH":"/image/SLEUTH.png","PHYSIC":"/image/PHYSIC.png","MERCH":"/image/MERCH.png","MIKADO":"/image/MIKADO.png","NEWBIE":"/image/NEWBIE.png"},"NORMAL_TYPES":[{"code":"MAOMAO","pattern":"HHH-HML-MMH-HLH-LHH"},{"code":"JINSHI","pattern":"MMM-HMH-HHH-MLH-HHM"},{"code":"GYOKU","pattern":"MML-HHH-MHH-MMM-MLM"},{"code":"ADUO","pattern":"MMH-HHH-HML-HHM-MHM"},{"code":"LIHUA","pattern":"LLL-MLM-HML-HML-HLH"},{"code":"LISHU","pattern":"LLL-LHL-LHL-LML-LLL"},{"code":"LANLAN","pattern":"LLM-MHH-LML-HHH-LML"},{"code":"GAOSHU","pattern":"MML-MMM-HHH-LLL-LLM"},{"code":"RAKAN","pattern":"HHH-HLM-HML-HHH-HHH"},{"code":"LUOMEN","pattern":"HHL-HHM-LHH-LLM-LLM"},{"code":"TASTER","pattern":"MHH-MMM-LMM-MLM-LHH"},{"code":"APPREN","pattern":"HMM-LMH-MHL-MHM-MML"},{"code":"SLEUTH","pattern":"HHM-HLH-HMH-LLM-MHM"},{"code":"PHYSIC","pattern":"HHL-MML-HMM-LLL-MLM"},{"code":"MERCH","pattern":"MMH-HLH-HMH-HHH-HHL"}],"FALLBACK_TYPE_CODE":"NEWBIE","HIDDEN_TYPE_CODE":"MIKADO","SIMILARITY_THRESHOLD":0.6,"TYPE_BRANDING":{"MAOMAO":{"emoji":"🧪","color":"#4F8A6B"},"JINSHI":{"emoji":"🪭","color":"#8C5A9E"},"GYOKU":{"emoji":"🌸","color":"#D4738F"},"ADUO":{"emoji":"🏹","color":"#B5651D"},"LIHUA":{"emoji":"❄️","color":"#5B7BA8"},"LISHU":{"emoji":"🎐","color":"#9C8AA5"},"LANLAN":{"emoji":"🗣️","color":"#D99A2B"},"GAOSHU":{"emoji":"🗝️","color":"#5F6B73"},"RAKAN":{"emoji":"🃏","color":"#8E3B46"},"LUOMEN":{"emoji":"🌿","color":"#6D8B5A"},"TASTER":{"emoji":"🥢","color":"#7A8B99"},"APPREN":{"emoji":"📜","color":"#C08A3E"},"SLEUTH":{"emoji":"👁️","color":"#4A5C7A"},"PHYSIC":{"emoji":"🩺","color":"#3F7A6D"},"MERCH":{"emoji":"💰","color":"#B8892F"},"MIKADO":{"emoji":"👑","color":"#B1123C"},"NEWBIE":{"emoji":"🌱","color":"#7C9A6D"}}};
+
+const dims = DATA.dimensionOrder;
+const meta = DATA.dimensionMeta;
+const expl = DATA.DIM_EXPLANATIONS;
+const ALL = DATA.questions.concat(DATA.specialQuestions);
+const LIB = DATA.TYPE_LIBRARY;
+const PATTERNS = DATA.NORMAL_TYPES;
+const BRAND = DATA.TYPE_BRANDING;
+const FALLBACK = DATA.FALLBACK_TYPE_CODE;
+const HIDDEN = DATA.HIDDEN_TYPE_CODE;
+const RULE = DATA.HIDDEN_UNLOCK_RULE;
+const THRESHOLD = DATA.SIMILARITY_THRESHOLD;
+const MAX_DIST = dims.length * 2;
+
+const app = document.getElementById('app');
+const state = { screen: 'intro', index: 0, answers: {}, result: null };
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const brand = (code) => BRAND[code] || { emoji: '✨', color: '#6e4b7e' };
+const flat = (p) => p.replace(/-/g, '').split('');
+const DOTS = { L: 1, M: 2, H: 3 };
+
+function levelOf(sum) {
+  if (sum <= 3) return 'L';
+  if (sum === 4) return 'M';
+  return 'H';
+}
+
+function vectorOf(answers) {
+  const sums = {};
+  dims.forEach((d) => { sums[d] = 0; });
+  DATA.questions.forEach((q) => { if (typeof answers[q.id] === 'number') sums[q.dim] += answers[q.id]; });
+  return { sums, vector: dims.map((d) => levelOf(sums[d])) };
+}
+
+function dist(a, b) {
+  let n = 0;
+  for (let i = 0; i < a.length; i += 1) n += Math.abs('LMH'.indexOf(a[i]) - 'LMH'.indexOf(b[i]));
+  return n;
+}
+
+function scoreOf(answers) {
+  const { sums, vector } = vectorOf(answers);
+  const ranked = PATTERNS.map((t) => {
+    const d = dist(vector, flat(t.pattern));
+    return { code: t.code, distance: d, similarity: Number(Math.max(0, 1 - d / MAX_DIST).toFixed(2)), card: LIB[t.code] };
+  }).sort((a, b) => a.distance - b.distance);
+
+  const best = ranked[0];
+  const baseHit = RULE.questionIds.every((qid) => answers[qid] === RULE.requiredValues[qid]);
+  const alsoOk = !RULE.alsoRequires || Object.entries(RULE.alsoRequires).every(([d, lv]) => vector[dims.indexOf(d)] === lv);
+  const hidden = baseHit && alsoOk;
+  const fallback = !hidden && best.similarity < THRESHOLD;
+  const typeCode = hidden ? HIDDEN : fallback ? FALLBACK : best.code;
+
+  return { sums, vector, hidden, fallback, similarity: best.similarity, distance: best.distance, typeCode, type: LIB[typeCode], ranked };
+}
+function renderIntro() {
+  document.documentElement.style.setProperty('--accent', '#6e4b7e');
+  app.innerHTML = `<section class="card intro">
+    <span class="kicker">药屋少女的呢喃 · YBTI</span>
+    <div class="intro-emoji">🧪</div>
+    <h1>测测你是后宫里哪个人</h1>
+    <p class="sub">15 维模型 · 16 种人格 · 1 个隐藏款</p>
+    <p class="lede">${ALL.length} 道题，约 3 分钟。别装了，你闻到怪味的时候，眼睛是亮的。</p>
+    <div class="chips">
+      <span class="chip">#药屋少女的呢喃</span>
+      <span class="chip">#人格测试</span>
+      <span class="chip">#你是哪位</span>
+    </div>
+    <button class="btn btn-primary" data-action="start">开始测（试毒版）</button>
+    <p class="footnote">同人二创 · 仅供娱乐 · 不涉及关键剧情剧透</p>
+  </section>`;
+}
+
+function renderTest() {
+  const q = ALL[state.index];
+  const isSpecial = q.dim === 'SPECIAL';
+  const m = meta[q.dim];
+  const progress = Math.round((state.index / ALL.length) * 100);
+  const opts = q.options
+    .map((o, i) => `<button class="option" data-action="pick" data-value="${o.value}">
+      <span class="idx">${'ABC'[i]}</span><span class="txt">${esc(o.label)}</span></button>`)
+    .join('');
+
+  app.innerHTML = `<section class="card">
+    <div class="progress"><div class="progress-bar" style="width:${progress}%"></div></div>
+    <div class="progress-text">
+      <span>第 ${state.index + 1} / ${ALL.length} 题</span>
+      <span class="dim-tag">${isSpecial ? '特别问题' : esc(m.model + ' · ' + m.name)}</span>
+    </div>
+    <h2 class="q-title">${esc(q.text)}</h2>
+    <div class="options">${opts}</div>
+    <div class="q-nav">
+      ${state.index > 0 ? '<button class="btn-ghost" data-action="back">← 上一题</button>' : '<span></span>'}
+      <span class="hint">键盘 1-3 也可以选</span>
+    </div>
+  </section>`;
+}
+
+function render() {
+  if (state.screen === 'intro') renderIntro();
+  else if (state.screen === 'test') renderTest();
+  else renderResult();
+  window.scrollTo(0, 0);
+}
+
+function start() {
+  state.screen = 'test';
+  state.index = 0;
+  state.answers = {};
+  state.result = null;
+  render();
+}
+
+function pick(value) {
+  const q = ALL[state.index];
+  state.answers[q.id] = Number(value);
+  if (state.index < ALL.length - 1) {
+    state.index += 1;
+    render();
+    return;
+  }
+  state.result = scoreOf(state.answers);
+  state.screen = 'result';
+  render();
+}
+function renderResult() {
+  const r = state.result;
+  const t = r.type;
+  const b = brand(r.typeCode);
+  document.documentElement.style.setProperty('--accent', b.color);
+
+  const groups = [];
+  dims.forEach((d) => {
+    const model = meta[d].model;
+    let g = groups.find((x) => x.model === model);
+    if (!g) { g = { model, dims: [] }; groups.push(g); }
+    g.dims.push(d);
+  });
+
+  const dimHtml = groups.map((g) => `<div class="model-block">
+      <div class="model-title">${esc(g.model)}</div>
+      ${g.dims.map((d) => {
+        const lv = r.vector[dims.indexOf(d)];
+        const dots = ['L', 'M', 'H'].map((x) => `<i class="dot${DOTS[x] <= DOTS[lv] ? ' on' : ''}"></i>`).join('');
+        return `<div class="dim-row">
+          <div class="dim-main"><span class="dim-name">${esc(meta[d].name)}</span><span class="dots">${dots}</span></div>
+          <div class="dim-desc">${esc(expl[d][lv])}</div>
+        </div>`;
+      }).join('')}
+    </div>`).join('');
+
+  const others = r.ranked.filter((x) => x.code !== r.typeCode).slice(0, 3);
+  const simHtml = others.map((o) => {
+    const p = Math.round(o.similarity * 100);
+    return `<div class="row"><div class="top"><span>${esc(o.card.cn)}</span><span>${p}%</span></div>
+      <div class="bar"><i style="width:${p}%"></i></div></div>`;
+  }).join('');
+
+  const share = `我是 ${t.code}·${t.cn}｜${t.intro}\n#药屋少女的呢喃 #YBTI #人格测试`;
+  const img = DATA.TYPE_IMAGES[r.typeCode];
+
+  app.innerHTML = `<section class="card">
+    <div class="hero">
+      <div class="avatar" style="position:relative">
+        <span class="avatar-emoji">${b.emoji}</span>
+        <img src="${img}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+          onerror="this.remove()" onload="this.previousElementSibling.style.display='none'" />
+      </div>
+      <div class="hero-name">${esc(t.cn)}</div>
+      <div class="code-badge">${esc(t.code)}${r.hidden ? ' · 隐藏款' : ''}${r.fallback ? ' · 兜底' : ''}</div>
+    </div>
+    <p class="tagline">${esc(t.intro)}</p>
+
+    <div class="section"><h3>你这个人</h3><p>${esc(t.desc)}</p></div>
+    <div class="section"><h3>十五维画像</h3>${dimHtml}</div>
+
+    <div class="section"><h3>匹配度</h3>
+      <div class="sim">
+        <div class="row"><div class="top"><span>${esc(t.cn)}（你）</span><span>${Math.round(r.similarity * 100)}%</span></div>
+          <div class="bar"><i style="width:${Math.round(r.similarity * 100)}%"></i></div></div>
+        ${simHtml}
+      </div>
+    </div>
+
+    <div class="section"><h3>分享文案</h3><div class="share">${esc(share)}</div></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" data-action="copy" data-text="${esc(share)}">复制分享文案</button>
+      <div class="row2">
+        <button class="btn btn-soft" data-action="restart">再测一次</button>
+        <button class="btn btn-soft" data-action="home">回到首页</button>
+      </div>
+    </div>
+    <p class="disclaimer">同人二创趣味测试，非官方授权，仅供娱乐与分享。角色版权归原作者及版权方所有。</p>
+  </section>`;
+}
+async function copyText(text, btn) {
+  const label = btn.textContent;
+  try {
+    if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+    else throw new Error('fallback');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (err) { /* 忽略 */ }
+    ta.remove();
+  }
+  btn.textContent = '已复制 ✓';
+  setTimeout(() => { btn.textContent = label; }, 1600);
+}
+
+app.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-action]');
+  if (!el) return;
+  const action = el.dataset.action;
+  if (action === 'start' || action === 'restart') start();
+  else if (action === 'pick') pick(el.dataset.value);
+  else if (action === 'back') {
+    if (state.index > 0) { state.index -= 1; render(); }
+  } else if (action === 'home') {
+    state.screen = 'intro';
+    state.index = 0;
+    state.answers = {};
+    state.result = null;
+    render();
+  } else if (action === 'copy') {
+    copyText(el.dataset.text, el);
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (state.screen === 'intro' && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault();
+    start();
+  }
+  if (state.screen === 'test' && /^[1-9]$/.test(e.key)) {
+    const btn = app.querySelectorAll('.option')[Number(e.key) - 1];
+    if (btn) btn.click();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
