@@ -12,9 +12,14 @@
 | `player-template.html` | 试玩页模板（UI + 交互逻辑，数据处留 `__BTI_DATA__` 占位符） |
 | `build-player.js` | 把 JSON 注入模板，生成可双击打开的 `play.html` |
 | `play.html` | **生成的成品**：单文件、零依赖、双击即玩 |
+| `docs/index.html` | GitHub Pages 分支部署用的成品（`main` + `/docs`） |
+| `dist/index.html` | 通用发布包（Netlify Drop / Vercel / Actions 上传目录） |
+| `serve.js` / `site-test.js` | 零依赖静态服务器 + 起服务自检（200/404/穿透/meta） |
+| `deploy.md` | 四种上线方式的操作手册（Netlify / Vercel / Pages / 临时隧道） |
+| `.github/workflows/pages.yml` | 可选的 Pages Actions 部署（手动触发，避免与 /docs 冲突） |
 | `player-runtime-test.js` | 用最小 DOM 沙箱跑一遍点击流程，验证页面逻辑 |
-| `package.json` | npm 脚本：`build` / `play` / `validate` / `smoke` |
-| `validation-report.txt` / `smoke-test-report.txt` / `runtime-report.txt` | 各脚本自动写入的 UTF-8 报告 |
+| `package.json` | npm 脚本：`build` / `serve` / `validate` / `smoke` / `test:player` / `test:site` |
+| `validation-report.txt` / `smoke-test-report.txt` / `runtime-report.txt` / `site-report.txt` | 各脚本自动写入的 UTF-8 报告 |
 
 运行校验与示例：
 
