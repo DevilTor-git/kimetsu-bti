@@ -64,5 +64,33 @@ Object.entries(EXTRA2).forEach(([code, extra]) => {
   changed += 1;
 });
 
+const EXTRA3 = {
+  HONGNIANG: '你很少说软话，但你会把事情做到让人安心的程度。',
+  ZICUI: '你不吵，但你一直都在。',
+  LOULAN: '所以你身边的人不多，但每一个都很稳。',
+  YAOER: '你最大的本钱，是别人愿意主动跟你说真话。',
+  MOTHER: '你也值得被人这样对待，真的，不用总当那个撑住的人。',
+};
+
+Object.entries(EXTRA3).forEach(([code, extra]) => {
+  const re = new RegExp(`(code: '${code}'[\\s\\S]*?desc: ')([\\s\\S]*?)(',)`);
+  if (!re.test(text)) return console.error('未匹配(3):', code);
+  text = text.replace(re, (m, p1, p2, p3) => (p2.includes(extra) ? m : p1 + p2 + extra + p3));
+  changed += 1;
+});
+
+const EXTRA4 = {
+  LOULAN: '这也挺好。',
+  YAOER: '这话很值钱。',
+  MOTHER: '这一次，先照顾自己。',
+};
+
+Object.entries(EXTRA4).forEach(([code, extra]) => {
+  const re = new RegExp(`(code: '${code}'[\\s\\S]*?desc: ')([\\s\\S]*?)(',)`);
+  if (!re.test(text)) return console.error('未匹配(4):', code);
+  text = text.replace(re, (m, p1, p2, p3) => (p2.includes(extra) ? m : p1 + p2 + extra + p3));
+  changed += 1;
+});
+
 fs.writeFileSync(file, text, 'utf8');
 console.log(`已扩写 ${changed} 个类型的 desc`);

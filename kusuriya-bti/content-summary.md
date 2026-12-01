@@ -80,11 +80,11 @@
 | GAOSHU | 寡言心腹 | 话不多，事都办了 | 200 | `MML-MMM-HHH-LLL-LLM` |
 | RAKAN | 疯批军师 | 我不是疯，我只是算得比你快 | 205 | `HHH-HLM-HML-HHH-HHH` |
 | LUOMEN | 温吞老医官 | 先看诊，再开方，不急着下结论 | 201 | `HHL-HHM-LHH-LLM-LLM` |
-| TASTER | 试毒侍女 | 我的工作，是先替别人尝一口 | 205 | `MHH-MMM-LMM-MLM-LHH` |
-| APPREN | 药房学徒 | 我什么都想学，什么都想试 | 205 | `HMM-LMH-MHL-MHM-MML` |
-| SLEUTH | 后宫密探 | 我不打听，我只是刚好知道 | 200 | `HHM-HLH-HMH-LLM-MHM` |
-| PHYSIC | 御医 | 病不会骗人，人会 | 202 | `HHL-MML-HMM-LLL-MLM` |
-| MERCH | 宫廷商人 | 什么都能谈，只要价码合适 | 206 | `MMH-HLH-HMH-HHH-HHL` |
+| HONGNIANG | 护主的侍女 | 我不笑的时候，事情就比较严重 | 200 | `MMM-HHM-HLH-HLM-HMM` |
+| ZICUI | 安静的侍女 | 我不抢话，但我都记着 | 202 | `MML-MHL-LHM-LLL-LLH` |
+| LOULAN | 看不透的那个 | 我什么都不说，但我都算过了 | 204 | `HHM-HLL-HMH-LLL-MHH` |
+| YAOER | 嘴甜的那个 | 我不擅长算计，我擅长让人舒服 | 204 | `LLL-HMH-LHM-MHH-LLL` |
+| MOTHER | 猫猫的母亲 | 我把最软的那部分，留给极少数人 | 209 | `MMH-HLH-HMH-HHH-MHL` |
 | MIKADO | 躺赢天子（隐藏） | 我什么都没做，江山就稳了 | 206 | 不参与距离匹配 |
 | NEWBIE | 药房新人（兜底） | 我还在学，但我很想学 | 202 | 不参与距离匹配 |
 

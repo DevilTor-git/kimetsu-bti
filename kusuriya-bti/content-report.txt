@@ -1,26 +1,26 @@
 === 药屋少女的呢喃 · YBTI 内容校验 ===
 维度: 15 维 / 5 个模型 | 主题目: 30 道 | 触发题: 2 道
 人格: 17 个（正常 15 + 隐藏 1 + 兜底 1）
-pattern 距离: 最小 6（GAOSHU vs PHYSIC），中位 13，最大 25
+pattern 距离: 最小 6（ADUO vs MOTHER），中位 13，最大 25
 
 --- 随机作答模拟 (30,000 次) ---
-  MAOMAO  试毒少女　　 4.74%
-  JINSHI  美貌宦官　　 9.50%
-  GYOKU   稳准宠妃　　 11.90%
-  ADUO    飒爽武妃　　 8.09%
-  LIHUA   冷艳妃子　　 8.43%
-  LISHU   怯生生的幼妻 4.95%
-  LANLAN  嘴快侍女　　 6.22%
-  GAOSHU  寡言心腹　　 5.46%
-  RAKAN   疯批军师　　 2.97%
-  LUOMEN  温吞老医官　 2.98%
-  TASTER  试毒侍女　　 9.93%
-  APPREN  药房学徒　　 7.86%
-  SLEUTH  后宫密探　　 4.70%
-  PHYSIC  御医　　　　 4.75%
-  MERCH   宫廷商人　　 3.92%
-  隐藏款 MIKADO 命中: 3.61%
-  相似度 < 60%（会走兜底 NEWBIE）: 0.26%
+  MAOMAO  试毒少女　　 7.24%
+  JINSHI  美貌宦官　　 10.31%
+  GYOKU   稳准宠妃　　 10.45%
+  ADUO    飒爽武妃　　 9.61%
+  LIHUA   冷艳妃子　　 8.38%
+  LISHU   怯生生的幼妻 5.84%
+  LANLAN  嘴快侍女　　 6.10%
+  GAOSHU  寡言心腹　　 5.84%
+  RAKAN   疯批军师　　 3.54%
+  LUOMEN  温吞老医官　 3.90%
+  HONGNIANG 护主的侍女　 9.19%
+  ZICUI   安静的侍女　 3.77%
+  LOULAN  看不透的那个 4.55%
+  YAOER   嘴甜的那个　 4.16%
+  MOTHER  猫猫的母亲　 3.42%
+  隐藏款 MIKADO 命中: 3.71%
+  相似度 < 60%（会走兜底 NEWBIE）: 0.69%
 
 --- 检查结果 ---
   错误: 0

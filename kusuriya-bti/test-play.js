@@ -67,7 +67,7 @@ check(view().includes('药房里有人提起一种你从没听过的毒'), '进�
 for (let i = 0; i < 31; i += 1) pick(3);
 check(!view().includes('十五维画像'), '第 31 题后仍在答题');
 pick(3);
-check(view().includes('躺赢天子'), '全选 3 命中隐藏款「躺赢天子」');
+check(view().includes('hero-name">躺赢天子'), '全选 3 命中隐藏款「躺赢天子」');
 check(view().includes('隐藏款'), '结果页标注隐藏款');
 check(view().includes('十五维画像'), '结果页包含 15 维画像');
 check(view().includes('匹配度') && view().includes('分享文案'), '结果页包含匹配度与分享文案');
@@ -76,14 +76,14 @@ check(view().includes('匹配度') && view().includes('分享文案'), '结果�
 click('restart');
 check(view().includes('第 1 / 32 题'), '再测一次回到第 1 题');
 for (let i = 0; i < 32; i += 1) pick(1);
-check(view().includes('怯生生的幼妻'), '全选 1 命中「怯生生的幼妻」');
+check(view().includes('hero-name">怯生生的幼妻'), '全选 1 命中「怯生生的幼妻」');
 
 // 触发题为 1、其余 3 → RAKAN
 click('restart');
 for (let i = 0; i < 30; i += 1) pick(3);
 pick(1);
 pick(1);
-check(view().includes('疯批军师'), '触发题选 1 时不解锁隐藏款，命中「疯批军师」');
+check(view().includes('hero-name">疯批军师'), '触发题选 1 时不解锁隐藏款，命中「疯批军师」');
 
 // 上一题
 click('restart');
